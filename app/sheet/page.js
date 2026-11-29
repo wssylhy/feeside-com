@@ -93,7 +93,7 @@ export default function SheetPage() {
           <div className="buy-copy">
             <h2>Get the full fee reference as a PDF — $1</h2>
             <p>
-              The free table below is the summary. The $1 PDF is the full 5-page reference: every
+              The free table below is the summary. The $1 PDF is the full {SITE.pdfPages}-page reference: every
               fee line for all six marketplaces, a payout table at six price points, a
               walkthrough of each platform with the math shown, the shipping rules that change the
               answer, and the source link and check date behind every number. All six platforms

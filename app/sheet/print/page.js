@@ -116,6 +116,11 @@ export default function SheetPrintPage() {
           .sp { max-width: none; }
           .sp .page { border-bottom: none; padding: 0; }
           .sp .pb { break-before: page; page-break-before: always; }
+          .sp h2, .sp h3 { break-after: avoid; page-break-after: avoid; }
+          .sp th, .sp td { padding: 0.24rem 0.45rem; }
+          .sp p, .sp li { line-height: 1.38; }
+          .sp table { margin: 0.38rem 0; }
+          .sp h2 { margin: 0.7rem 0 0.28rem; }
           .sp h1 { font-size: 1.35rem; }
           .sp h2 { font-size: 1rem; }
           .sp th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -214,8 +219,8 @@ export default function SheetPrintPage() {
           </p>
         </div>
 
-        {/* Pages 2-3: platform by platform */}
-        <div className="page pb">
+        {/* Pages 1-2: platform by platform (flows on after the fee map) */}
+        <div className="page">
           <h2>Platform by platform, with the math shown</h2>
           <p className="sub">
             The examples use round numbers. For your own price, the calculators at {host} are free and
@@ -366,8 +371,8 @@ export default function SheetPrintPage() {
           )}
         </div>
 
-        {/* Page 4: decisions */}
-        <div className="page pb">
+        {/* Same-sale payout table (flows on after the platform cards) */}
+        <div className="page">
           <h2>Same sale, six ways: what you keep</h2>
           <table>
             <thead>
@@ -399,7 +404,10 @@ export default function SheetPrintPage() {
             Item price only, per-sale fees only, listing fees left out (they are charged per listing).
             The percentage in brackets is the share of the price taken by fees.
           </p>
+        </div>
 
+        {/* New page: which platform keeps the most, and the shipping rules */}
+        <div className="page pb">
           <h2>Who keeps the most at each price</h2>
           <table>
             <thead>
@@ -461,8 +469,8 @@ export default function SheetPrintPage() {
           </p>
         </div>
 
-        {/* Page 5: category table (only once hand-verified), labels, sources */}
-        <div className="page pb">
+        {/* Category table (only once hand-verified), labels, sources */}
+        <div className="page">
           {catRows.length > 0 && (
             <>
               <h2>eBay final value fees by category</h2>

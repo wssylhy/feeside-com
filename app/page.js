@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { loadRates, PLATFORM_LABELS } from '../lib/rates';
 import { guideIndex } from '../lib/guides';
 import { feeSummary } from '../lib/fees';
-import { jsonLd, webSiteJsonLd, og } from '../lib/seo';
+import { jsonLd, webSiteJsonLd, og, SITE } from '../lib/seo';
 
 export const metadata = {
   description:
@@ -68,7 +68,7 @@ export default function Home() {
             Every fee line for all six marketplaces, payout tables at six price points and a
             platform-by-platform walkthrough. Free updates when fees change.
           </p>
-          <span className="badge ok">6 marketplaces, 5 pages</span>
+          <span className="badge ok">6 marketplaces, {SITE.pdfPages} pages</span>
         </div>
       </div>
 
