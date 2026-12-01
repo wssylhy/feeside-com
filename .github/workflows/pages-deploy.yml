@@ -11,6 +11,7 @@ on:
     paths:
       - 'app/**'
       - 'components/**'
+      - 'content/**'
       - 'lib/**'
       - 'config/**'
       - 'public/**'
