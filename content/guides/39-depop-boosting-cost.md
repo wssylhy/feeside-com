@@ -22,6 +22,15 @@ A boosted $40 sale carries two lines instead of one:
 
 Together that is {{calc:boosted:depop:40}} of a $40 sale, against {{calc:fee:depop:40}} unboosted. The boost more than triples what Depop takes on that item.
 
+## Boosted cost at four price points
+
+| Sale price | Payments | Boost ({{rates.depop.boosting_percent}}%) | Total if boosted | Total if not boosted |
+| --- | --- | --- | --- | --- |
+| $15 | {{calc:fee:depop:15}} | {{calc:boost:depop:15}} | {{calc:boosted:depop:15}} | {{calc:fee:depop:15}} |
+| $40 | {{calc:fee:depop:40}} | {{calc:boost:depop:40}} | {{calc:boosted:depop:40}} | {{calc:fee:depop:40}} |
+| $80 | {{calc:fee:depop:80}} | {{calc:boost:depop:80}} | {{calc:boosted:depop:80}} | {{calc:fee:depop:80}} |
+| $150 | {{calc:fee:depop:150}} | {{calc:boost:depop:150}} | {{calc:boosted:depop:150}} | {{calc:fee:depop:150}} |
+
 ## When the 12% pays for itself
 
 Boosting only pays for itself if it leads to a sale that would not have happened otherwise. That is most likely on an item that is priced right and has clear photos. On an overpriced item a boost shows the price to more people and still makes no sale, so check the price against recently sold items first.
@@ -34,6 +43,12 @@ Before paying {{rates.depop.boosting_percent}}%, do what costs nothing: retake t
 
 **Is Depop Boosting a subscription?**
 No. You choose which listings to boost and can stop boosting at any time. The {{rates.depop.boosting_percent}}% applies to sales of boosted items.
+
+**How much is Boosting on Depop?**
+{{rates.depop.boosting_percent}}% of the sale price of a boosted listing, charged only when it sells. The table above shows the dollar cost next to the regular payment line.
+
+**Is Boosting worth it on Depop?**
+Only when the exposure brings a sale that would not have happened anyway. The "When the 12% pays for itself" section above is the short checklist: priced right, clear photos, no traction after the free fixes.
 
 **Does Boosting change the selling fee?**
 No. Depop still charges US sellers no selling commission. Boosting is an additional promotional fee, separate from the payment processing line.
