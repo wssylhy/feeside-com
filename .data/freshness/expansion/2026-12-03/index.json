@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T13:52:17.603Z",
+ "generated_at": "2026-12-03T13:57:32.886Z",
  "targets": [
   {
    "id": "ebay-store-subscriptions",
@@ -7,47 +7,61 @@
    "picked": "https://www.ebay.com/help/selling/fees-credits-implications/store-subscriptions?id=4823",
    "status": 200,
    "ok": true,
-   "finalUrl": "https://www.ebay.com/splashui/captcha?ap=1&appName=orch&ru=https%3A%2F%2Fwww.ebay.com%2Fhelp%2Ferror-404&iid=c420514a-a231-47f2-918e-2d398376b3cd&iim=IMy40Mx&iia=OmS4yMTds&iiz=qOmAuMTMzPiG",
-   "title": "Security Measure | eBay",
-   "textLength": 744,
+   "finalUrl": "https://www.ebay.com/help/error-404",
+   "title": "",
+   "textLength": 825,
    "error": "",
    "candidates": [
     {
      "url": "https://www.ebay.com/help/selling/fees-credits-implications/store-subscriptions?id=4823",
      "status": 200,
      "ok": true,
-     "textLength": 744,
+     "textLength": 825,
      "error": ""
     },
     {
-     "url": "https://www.ebay.com/help/selling/store-subscriptions?id=4823",
+     "url": "https://www.ebay.co.uk/help/selling/fees-credits-implications/store-subscriptions?id=4823",
      "status": 200,
      "ok": true,
-     "textLength": 744,
+     "textLength": 723,
+     "error": ""
+    },
+    {
+     "url": "https://www.ebay.com/help/selling/fees-credits-implications/store-subscription-fees?id=4837",
+     "status": 200,
+     "ok": true,
+     "textLength": 825,
+     "error": ""
+    },
+    {
+     "url": "https://www.ebay.com/help/selling/fees-credits-implications/ebay-stores?id=4630",
+     "status": 200,
+     "ok": true,
+     "textLength": 11736,
      "error": ""
     }
    ]
   },
   {
    "id": "poshmark-promoted-closet",
-   "label": "B1 Poshmark Promoted Closet",
-   "picked": "https://poshmark.com/promoted-closet",
-   "status": 404,
+   "label": "B1 Poshmark Promoted Closet (Zendesk search)",
+   "picked": "https://help.poshmark.com/api/v2/help_center/en-us/articles/search.json?query=promoted%20closet",
+   "status": 0,
    "ok": false,
-   "finalUrl": "https://poshmark.com/promoted-closet",
-   "title": "Page Not Found - Poshmark",
-   "textLength": 630,
-   "error": "",
+   "finalUrl": "https://help.poshmark.com/api/v2/help_center/en-us/articles/search.json?query=promoted%20closet",
+   "title": "",
+   "textLength": 0,
+   "error": "ENOTFOUND",
    "candidates": [
     {
-     "url": "https://poshmark.com/promoted-closet",
-     "status": 404,
+     "url": "https://help.poshmark.com/api/v2/help_center/en-us/articles/search.json?query=promoted%20closet",
+     "status": 0,
      "ok": false,
-     "textLength": 630,
-     "error": ""
+     "textLength": 0,
+     "error": "ENOTFOUND"
     },
     {
-     "url": "https://help.poshmark.com/hc/en-us",
+     "url": "https://help.poshmark.com/api/v2/help_center/en-us/articles/search.json?query=boost",
      "status": 0,
      "ok": false,
      "textLength": 0,
@@ -188,10 +202,17 @@
      "error": ""
     },
     {
-     "url": "https://www.vinted.co.uk/faq",
-     "status": 404,
-     "ok": false,
-     "textLength": 191,
+     "url": "https://www.vinted.co.uk/help/sitemap",
+     "status": 200,
+     "ok": true,
+     "textLength": 501,
+     "error": ""
+    },
+    {
+     "url": "https://www.vinted.co.uk/help/buyer-fees",
+     "status": 200,
+     "ok": true,
+     "textLength": 501,
      "error": ""
     }
    ]
@@ -215,7 +236,34 @@
      "error": ""
     },
     {
-     "url": "https://www.vinted.com/faq",
+     "url": "https://www.vinted.com/help/sitemap",
+     "status": 200,
+     "ok": true,
+     "textLength": 440,
+     "error": ""
+    },
+    {
+     "url": "https://www.vinted.com/help/seller-fees",
+     "status": 200,
+     "ok": true,
+     "textLength": 440,
+     "error": ""
+    }
+   ]
+  },
+  {
+   "id": "vinted-uk-sitemap-xml",
+   "label": "B Vinted UK sitemap.xml (link discovery)",
+   "picked": "https://www.vinted.co.uk/sitemap.xml",
+   "status": 404,
+   "ok": false,
+   "finalUrl": "https://www.vinted.co.uk/sitemap.xml",
+   "title": "",
+   "textLength": 191,
+   "error": "",
+   "candidates": [
+    {
+     "url": "https://www.vinted.co.uk/sitemap.xml",
      "status": 404,
      "ok": false,
      "textLength": 191,
@@ -278,21 +326,21 @@
    "ok": false,
    "finalUrl": "https://www.depop.com/united-kingdom/",
    "title": "Forbidden - Depop",
-   "textLength": 337,
+   "textLength": 338,
    "error": "",
    "candidates": [
     {
      "url": "https://www.depop.com/united-kingdom/",
      "status": 403,
      "ok": false,
-     "textLength": 337,
+     "textLength": 338,
      "error": ""
     },
     {
      "url": "https://www.depop.com/uk/",
      "status": 403,
      "ok": false,
-     "textLength": 337,
+     "textLength": 338,
      "error": ""
     }
    ]
