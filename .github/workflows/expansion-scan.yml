@@ -1,0 +1,48 @@
+name: expansion-scan
+
+# New-data-source capture: B1 gaps (eBay Store / FB Marketplace / Poshmark
+# Promoted Closet) + UK/AU/CA regional existence probe. Round-1 = capture
+# official page text as artifacts for human verification; no config changes
+# are applied by this workflow ([核] rule, CHARTER §3/§4).
+
+on:
+  schedule:
+    - cron: "0 6 * * 6" # Sat 06:00 UTC — refresh cadence, dispatchable anytime
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest # GitHub-hosted runner (US)
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Capture official pages (US runner)
+        run: node scripts/collect/expansion-scan.mjs
+
+      - name: Upload captured text (verification input)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: expansion-scan-${{ github.run_id }}
+          path: .data/freshness/expansion/**/debug/
+          if-no-files-found: ignore
+
+      - name: Commit status index (no third-party text — push-protection safe)
+        run: |
+          git config user.name "feeside-bot"
+          git config user.email "actions@feeside.com"
+          git add .data/freshness/expansion/*/index.json
+          git commit -m "data(expansion): probe $(date -u +%F)" || echo "nothing to commit"
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main
