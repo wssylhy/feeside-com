@@ -14,15 +14,17 @@ const TARGETS = [
     label: 'B1 eBay Store subscription fees',
     urls: [
       'https://www.ebay.com/help/selling/fees-credits-implications/store-subscriptions?id=4823',
-      'https://www.ebay.com/help/selling/store-subscriptions?id=4823',
+      'https://www.ebay.co.uk/help/selling/fees-credits-implications/store-subscriptions?id=4823',
+      'https://www.ebay.com/help/selling/fees-credits-implications/store-subscription-fees?id=4837',
+      'https://www.ebay.com/help/selling/fees-credits-implications/ebay-stores?id=4630',
     ],
   },
   {
     id: 'poshmark-promoted-closet',
-    label: 'B1 Poshmark Promoted Closet',
+    label: 'B1 Poshmark Promoted Closet (Zendesk search)',
     urls: [
-      'https://poshmark.com/promoted-closet',
-      'https://help.poshmark.com/hc/en-us',
+      'https://help.poshmark.com/api/v2/help_center/en-us/articles/search.json?query=promoted%20closet',
+      'https://help.poshmark.com/api/v2/help_center/en-us/articles/search.json?query=boost',
     ],
   },
   {
@@ -57,12 +59,25 @@ const TARGETS = [
   {
     id: 'vinted-uk',
     label: 'B Vinted UK help/fees',
-    urls: ['https://www.vinted.co.uk/help', 'https://www.vinted.co.uk/faq'],
+    urls: [
+      'https://www.vinted.co.uk/help',
+      'https://www.vinted.co.uk/help/sitemap',
+      'https://www.vinted.co.uk/help/buyer-fees',
+    ],
   },
   {
     id: 'vinted-us',
     label: 'B Vinted US help/fees',
-    urls: ['https://www.vinted.com/help', 'https://www.vinted.com/faq'],
+    urls: [
+      'https://www.vinted.com/help',
+      'https://www.vinted.com/help/sitemap',
+      'https://www.vinted.com/help/seller-fees',
+    ],
+  },
+  {
+    id: 'vinted-uk-sitemap-xml',
+    label: 'B Vinted UK sitemap.xml (link discovery)',
+    urls: ['https://www.vinted.co.uk/sitemap.xml'],
   },
   {
     id: 'mercari-uk',
@@ -97,7 +112,7 @@ const fetchOne = async (url) => {
   const out = { url, finalUrl: url, status: 0, ok: false, title: '', error: '' };
   try {
     const r = await fetch(url, {
-      headers: { 'user-agent': UA, accept: 'text/html,*/*' },
+      headers: { 'user-agent': UA, accept: 'text/html,application/json,*/*' },
       redirect: 'follow',
       signal: AbortSignal.timeout(25000),
     });
@@ -105,12 +120,22 @@ const fetchOne = async (url) => {
     out.finalUrl = r.url || url;
     out.ok = r.ok;
     const ct = r.headers.get('content-type') || '';
+    let html = null;
     if (/text\/html/.test(ct)) {
-      const html = await r.text();
+      html = await r.text();
       out.title = (/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] || '').trim().slice(0, 160);
       out.text = htmlToText(html).slice(0, 120000);
+    } else if (/json/.test(ct)) {
+      out.jsonText = (await r.text()).slice(0, 200000);
     } else {
       out.contentType = ct;
+    }
+    if (html) {
+      out.links = [...html.matchAll(/href="([^"]+)"/g)]
+        .map((m) => m[1])
+        .filter((h) => /fee|boost|promot|sell|subscri/i.test(h))
+        .filter((h, i, a) => a.indexOf(h) === i)
+        .slice(0, 40);
     }
   } catch (e) {
     out.error = String(e && (e.cause?.code || e.message || e)).slice(0, 200);
