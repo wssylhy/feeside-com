@@ -1,0 +1,301 @@
+{
+ "generated_at": "2026-12-03T13:52:17.603Z",
+ "targets": [
+  {
+   "id": "ebay-store-subscriptions",
+   "label": "B1 eBay Store subscription fees",
+   "picked": "https://www.ebay.com/help/selling/fees-credits-implications/store-subscriptions?id=4823",
+   "status": 200,
+   "ok": true,
+   "finalUrl": "https://www.ebay.com/splashui/captcha?ap=1&appName=orch&ru=https%3A%2F%2Fwww.ebay.com%2Fhelp%2Ferror-404&iid=c420514a-a231-47f2-918e-2d398376b3cd&iim=IMy40Mx&iia=OmS4yMTds&iiz=qOmAuMTMzPiG",
+   "title": "Security Measure | eBay",
+   "textLength": 744,
+   "error": "",
+   "candidates": [
+    {
+     "url": "https://www.ebay.com/help/selling/fees-credits-implications/store-subscriptions?id=4823",
+     "status": 200,
+     "ok": true,
+     "textLength": 744,
+     "error": ""
+    },
+    {
+     "url": "https://www.ebay.com/help/selling/store-subscriptions?id=4823",
+     "status": 200,
+     "ok": true,
+     "textLength": 744,
+     "error": ""
+    }
+   ]
+  },
+  {
+   "id": "poshmark-promoted-closet",
+   "label": "B1 Poshmark Promoted Closet",
+   "picked": "https://poshmark.com/promoted-closet",
+   "status": 404,
+   "ok": false,
+   "finalUrl": "https://poshmark.com/promoted-closet",
+   "title": "Page Not Found - Poshmark",
+   "textLength": 630,
+   "error": "",
+   "candidates": [
+    {
+     "url": "https://poshmark.com/promoted-closet",
+     "status": 404,
+     "ok": false,
+     "textLength": 630,
+     "error": ""
+    },
+    {
+     "url": "https://help.poshmark.com/hc/en-us",
+     "status": 0,
+     "ok": false,
+     "textLength": 0,
+     "error": "ENOTFOUND"
+    }
+   ]
+  },
+  {
+   "id": "fb-marketplace-fees",
+   "label": "B1 Facebook Marketplace fees",
+   "picked": "https://www.facebook.com/help/1964710165022925",
+   "status": 400,
+   "ok": false,
+   "finalUrl": "https://www.facebook.com/help/1964710165022925",
+   "title": "Error",
+   "textLength": 137,
+   "error": "",
+   "candidates": [
+    {
+     "url": "https://www.facebook.com/help/1964710165022925",
+     "status": 400,
+     "ok": false,
+     "textLength": 137,
+     "error": ""
+    },
+    {
+     "url": "https://www.facebook.com/business/help/2256254449888494",
+     "status": 400,
+     "ok": false,
+     "textLength": 137,
+     "error": ""
+    }
+   ]
+  },
+  {
+   "id": "ebay-uk-fees",
+   "label": "B eBay UK selling fees",
+   "picked": "https://www.ebay.co.uk/help/selling/fees-credits-implications/selling-fees?id=4822",
+   "status": 200,
+   "ok": true,
+   "finalUrl": "https://www.ebay.co.uk/help/selling/fees-credits-implications/selling-fees?id=4822",
+   "title": "Fees for private sellers | eBay",
+   "textLength": 13688,
+   "error": "",
+   "candidates": [
+    {
+     "url": "https://www.ebay.co.uk/help/selling/fees-credits-implications/selling-fees?id=4822",
+     "status": 200,
+     "ok": true,
+     "textLength": 13688,
+     "error": ""
+    }
+   ]
+  },
+  {
+   "id": "ebay-au-fees",
+   "label": "B eBay AU selling fees",
+   "picked": "https://www.ebay.com.au/help/selling/fees-credits-implications/selling-fees?id=4822",
+   "status": 200,
+   "ok": true,
+   "finalUrl": "https://www.ebay.com.au/help/selling/fees-credits-implications/selling-fees?id=4822",
+   "title": "Selling fees without a Pro plan | eBay",
+   "textLength": 24549,
+   "error": "",
+   "candidates": [
+    {
+     "url": "https://www.ebay.com.au/help/selling/fees-credits-implications/selling-fees?id=4822",
+     "status": 200,
+     "ok": true,
+     "textLength": 24549,
+     "error": ""
+    }
+   ]
+  },
+  {
+   "id": "ebay-ca-fees",
+   "label": "B eBay CA selling fees",
+   "picked": "https://www.ebay.ca/help/selling/fees-credits-implications/selling-fees?id=4822",
+   "status": 200,
+   "ok": true,
+   "finalUrl": "https://www.ebay.ca/help/selling/fees-credits-implications/selling-fees?id=4822",
+   "title": "Selling fees | eBay",
+   "textLength": 21165,
+   "error": "",
+   "candidates": [
+    {
+     "url": "https://www.ebay.ca/help/selling/fees-credits-implications/selling-fees?id=4822",
+     "status": 200,
+     "ok": true,
+     "textLength": 21165,
+     "error": ""
+    }
+   ]
+  },
+  {
+   "id": "poshmark-ca",
+   "label": "B Poshmark Canada",
+   "picked": "https://poshmark.ca/sell",
+   "status": 200,
+   "ok": true,
+   "finalUrl": "https://poshmark.ca/sell",
+   "title": "",
+   "textLength": 1626,
+   "error": "",
+   "candidates": [
+    {
+     "url": "https://poshmark.ca/faq",
+     "status": 200,
+     "ok": true,
+     "textLength": 725,
+     "error": ""
+    },
+    {
+     "url": "https://poshmark.ca/sell",
+     "status": 200,
+     "ok": true,
+     "textLength": 1626,
+     "error": ""
+    }
+   ]
+  },
+  {
+   "id": "vinted-uk",
+   "label": "B Vinted UK help/fees",
+   "picked": "https://www.vinted.co.uk/help",
+   "status": 200,
+   "ok": true,
+   "finalUrl": "https://www.vinted.co.uk/help",
+   "title": "Help Centre | Vinted",
+   "textLength": 501,
+   "error": "",
+   "candidates": [
+    {
+     "url": "https://www.vinted.co.uk/help",
+     "status": 200,
+     "ok": true,
+     "textLength": 501,
+     "error": ""
+    },
+    {
+     "url": "https://www.vinted.co.uk/faq",
+     "status": 404,
+     "ok": false,
+     "textLength": 191,
+     "error": ""
+    }
+   ]
+  },
+  {
+   "id": "vinted-us",
+   "label": "B Vinted US help/fees",
+   "picked": "https://www.vinted.com/help",
+   "status": 200,
+   "ok": true,
+   "finalUrl": "https://www.vinted.com/help",
+   "title": "Help Center | Vinted",
+   "textLength": 440,
+   "error": "",
+   "candidates": [
+    {
+     "url": "https://www.vinted.com/help",
+     "status": 200,
+     "ok": true,
+     "textLength": 440,
+     "error": ""
+    },
+    {
+     "url": "https://www.vinted.com/faq",
+     "status": 404,
+     "ok": false,
+     "textLength": 191,
+     "error": ""
+    }
+   ]
+  },
+  {
+   "id": "mercari-uk",
+   "label": "B Mercari UK (existence check)",
+   "picked": "https://www.mercari.com/uk/",
+   "status": 403,
+   "ok": false,
+   "finalUrl": "https://www.mercari.com/uk/",
+   "title": "Just a moment...",
+   "textLength": 58,
+   "error": "",
+   "candidates": [
+    {
+     "url": "https://www.mercari.com/uk/",
+     "status": 403,
+     "ok": false,
+     "textLength": 58,
+     "error": ""
+    },
+    {
+     "url": "https://www.mercari.com/",
+     "status": 403,
+     "ok": false,
+     "textLength": 58,
+     "error": ""
+    }
+   ]
+  },
+  {
+   "id": "mercari-au",
+   "label": "B Mercari AU (existence check)",
+   "picked": "https://www.mercari.com/au/",
+   "status": 403,
+   "ok": false,
+   "finalUrl": "https://www.mercari.com/au/",
+   "title": "Just a moment...",
+   "textLength": 58,
+   "error": "",
+   "candidates": [
+    {
+     "url": "https://www.mercari.com/au/",
+     "status": 403,
+     "ok": false,
+     "textLength": 58,
+     "error": ""
+    }
+   ]
+  },
+  {
+   "id": "depop-uk",
+   "label": "B Depop UK (existence check)",
+   "picked": "https://www.depop.com/united-kingdom/",
+   "status": 403,
+   "ok": false,
+   "finalUrl": "https://www.depop.com/united-kingdom/",
+   "title": "Forbidden - Depop",
+   "textLength": 337,
+   "error": "",
+   "candidates": [
+    {
+     "url": "https://www.depop.com/united-kingdom/",
+     "status": 403,
+     "ok": false,
+     "textLength": 337,
+     "error": ""
+    },
+    {
+     "url": "https://www.depop.com/uk/",
+     "status": 403,
+     "ok": false,
+     "textLength": 337,
+     "error": ""
+    }
+   ]
+  }
+ ]
+}
