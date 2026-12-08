@@ -1,0 +1,224 @@
+{
+  "generated_at": "2026-12-08T03:26:59.495Z",
+  "mode": {
+    "apply": false,
+    "offline": false,
+    "debug": true
+  },
+  "counts": {
+    "ok": 2,
+    "partial": 0,
+    "blocked": 4
+  },
+  "changes": [],
+  "platforms": [
+    {
+      "platform": "ebay",
+      "status": "ok",
+      "source_url": "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822",
+      "http_status": 200,
+      "attempts": [
+        {
+          "url": "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822",
+          "status": 200,
+          "matched": 6
+        }
+      ],
+      "fields": {
+        "final_value_percent": {
+          "old_value": 13.6,
+          "new_value": 13.6,
+          "note": null,
+          "evidence": "tors fees . First 250 listings free per month, then $0.35 per listing 13.6% on total amount of the sale up to $7,500 calculated per item 2.35% on the portion of the sale ove",
+          "source_url": "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822",
+          "scraped_at": "2026-12-08T03:26:06.946Z"
+        },
+        "per_order_fixed": {
+          "old_value": 0.4,
+          "new_value": 0.4,
+          "note": null,
+          "evidence": "order fee. For orders $10.00 or less the per order fee is $0.30, for orders over $10.00 the per order fee is $0.40. The total amount of the sale includes the item price, any handling c",
+          "source_url": "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822",
+          "scraped_at": "2026-12-08T03:26:06.946Z"
+        },
+        "per_order_fixed_under_10": {
+          "old_value": 0.3,
+          "new_value": 0.3,
+          "note": null,
+          "evidence": "percentage of the total amount of the sale, plus a per order fee. For orders $10.00 or less the per order fee is $0.30, for orders over $10.00 the per order fee is $0.40. The total amount",
+          "source_url": "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822",
+          "scraped_at": "2026-12-08T03:26:06.946Z"
+        },
+        "payment_percent": {
+          "old_value": 0,
+          "new_value": 0,
+          "note": "zero-match",
+          "evidence": "nal value fee when your item sells, and you don't have to worry about third-party payment processing fees. This fee is calculated as a percentage of the total amount of t",
+          "source_url": "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822",
+          "scraped_at": "2026-12-08T03:26:06.946Z"
+        },
+        "payment_fixed": {
+          "old_value": 0,
+          "new_value": 0,
+          "note": "zero-match",
+          "evidence": "nal value fee when your item sells, and you don't have to worry about third-party payment processing fees. This fee is calculated as a percentage of the total amount of t",
+          "source_url": "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822",
+          "scraped_at": "2026-12-08T03:26:06.946Z"
+        },
+        "listing_fee": {
+          "old_value": 0.35,
+          "new_value": 0.35,
+          "note": null,
+          "evidence": "t of the sale (includes 6% sales tax). Your total fees for this item: Insertion fee $0.35 Final value fee (13.6% of $424, + $0.40) $58.06 Total fees $58.41 You",
+          "source_url": "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822",
+          "scraped_at": "2026-12-08T03:26:06.946Z"
+        }
+      }
+    },
+    {
+      "platform": "etsy",
+      "status": "ok",
+      "source_url": "https://web.archive.org/web/20261202115752id_/https://www.etsy.com/legal/fees/",
+      "http_status": 200,
+      "attempts": [
+        {
+          "waybackResolved": 4
+        },
+        {
+          "url": "https://www.etsy.com/legal/fees/",
+          "status": 403
+        },
+        {
+          "url": "https://help.etsy.com/hc/en-us",
+          "status": 200,
+          "matched": 0
+        },
+        {
+          "url": "https://web.archive.org/web/20261202115752id_/https://www.etsy.com/legal/fees/",
+          "status": 200,
+          "matched": 2
+        },
+        {
+          "url": "https://web.archive.org/web/20261101010941id_/https://www.etsy.com/legal/fees/",
+          "status": 200,
+          "matched": 2
+        },
+        {
+          "url": "https://web.archive.org/web/20261102084921id_/https://www.etsy.com/legal/etsy-payments/",
+          "status": 200,
+          "matched": 2
+        }
+      ],
+      "fields": {
+        "final_value_percent": {
+          "old_value": 6.5,
+          "new_value": 6.5,
+          "note": null,
+          "evidence": "ion Fees When you make a sale through Etsy.com, you will be charged a transaction fee of 6.5% of the price you display for each listing plus the amount you charge",
+          "source_url": "https://web.archive.org/web/20261202115752id_/https://www.etsy.com/legal/fees/",
+          "scraped_at": "2026-12-08T03:26:58.031Z"
+        },
+        "listing_fee": {
+          "old_value": 0.2,
+          "new_value": 0.2,
+          "note": null,
+          "evidence": "Currency Conversion section below for more details on the set-up fee. Listing Fees You will be charged a listing fee of $0.20 USD for each item that you list for sale on Etsy.com or Etsy's mobile",
+          "source_url": "https://web.archive.org/web/20261202115752id_/https://www.etsy.com/legal/fees/",
+          "scraped_at": "2026-12-08T03:26:58.031Z"
+        },
+        "payment_percent": {
+          "old_value": 3,
+          "new_value": 3,
+          "note": null,
+          "evidence": "USD United Arab Emirates 6.5% + 0.30 USD United Kingdom 4% + 0.20 GBP United States 3% + 0.25 USD Vietnam 4.5% + 11,550 VND 45,000 VND for deposits less than 45,000 VN",
+          "source_url": "https://web.archive.org/web/20261102084921id_/https://www.etsy.com/legal/etsy-payments/",
+          "scraped_at": "2026-12-08T03:26:58.031Z"
+        },
+        "payment_fixed": {
+          "old_value": 0.25,
+          "new_value": 0.25,
+          "note": null,
+          "evidence": "USD United Arab Emirates 6.5% + 0.30 USD United Kingdom 4% + 0.20 GBP United States 3% + 0.25 USD Vietnam 4.5% + 11,550 VND 45,000 VND for deposits less than 45,000 VN",
+          "source_url": "https://web.archive.org/web/20261102084921id_/https://www.etsy.com/legal/etsy-payments/",
+          "scraped_at": "2026-12-08T03:26:58.031Z"
+        }
+      }
+    },
+    {
+      "platform": "poshmark",
+      "status": "blocked",
+      "source_url": null,
+      "http_status": null,
+      "attempts": [
+        {
+          "url": "https://poshmark.com/faq",
+          "status": 200,
+          "matched": 0
+        },
+        {
+          "url": "https://poshmark.com/sell",
+          "status": 200,
+          "matched": 0
+        },
+        {
+          "url": "https://help.poshmark.com/hc/en-us",
+          "error": "fetch failed"
+        }
+      ],
+      "fields": {}
+    },
+    {
+      "platform": "mercari",
+      "status": "blocked",
+      "source_url": null,
+      "http_status": null,
+      "attempts": [
+        {
+          "url": "https://www.mercari.com/us/help_center/",
+          "status": 200,
+          "matched": 0
+        },
+        {
+          "url": "https://www.mercari.com/us/sell/",
+          "status": 403
+        },
+        {
+          "url": "https://www.mercari.com/us/",
+          "status": 403
+        }
+      ],
+      "fields": {}
+    },
+    {
+      "platform": "vinted",
+      "status": "blocked",
+      "source_url": null,
+      "http_status": null,
+      "attempts": [
+        {
+          "url": "https://www.vinted.com/help",
+          "status": 200,
+          "matched": 0
+        }
+      ],
+      "fields": {}
+    },
+    {
+      "platform": "depop",
+      "status": "blocked",
+      "source_url": null,
+      "http_status": null,
+      "attempts": [
+        {
+          "url": "https://www.depop.com/fees/",
+          "status": 403
+        },
+        {
+          "url": "https://help.depop.com/hc/en-us",
+          "status": 403
+        }
+      ],
+      "fields": {}
+    }
+  ]
+}
