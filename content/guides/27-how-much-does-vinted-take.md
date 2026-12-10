@@ -1,12 +1,12 @@
 ---
 page_type: qa
 primary_keyword: how much does vinted take
-secondary_keywords: [vinted fees for sellers, does vinted charge fees, vinted fees explained, vinted selling fees, vinted commission]
+secondary_keywords: [vinted fees for sellers, does vinted charge fees, vinted fees explained, vinted selling fees, vinted commission, vinted bump fee, can you boost listings on vinted]
 config_deps: [rates.vinted.final_value_percent, rates.vinted.per_order_fixed, rates.vinted.listing_fee, rates.mercari.final_value_percent, rates.ebay.final_value_percent, rates.poshmark.final_value_percent, rates.poshmark.min_commission]
 batch: 9
 title: How Much Does Vinted Take From a Sale? Sellers Pay Nothing
 description: Vinted takes nothing from sellers on standard sales: no commission, no per-order fee, no listing fee. The buyer pays a protection fee at checkout. See what the same sale would cost on Mercari, eBay and Poshmark.
-updated: 2026-11-26
+updated: 2026-12-10
 ---
 
 # How Much Does Vinted Take From Sellers?
@@ -58,6 +58,9 @@ Because buyers pay one. The protection fee is added to the buyer's total at chec
 
 **Is selling on Vinted really free?**
 The standard sale flow is. Optional extras, such as boosting a listing, cost money. Listing and selling do not.
+
+**Can you pay to boost a listing on Vinted?**
+Yes. Vinted sells an Item Bump that promotes an item for 3 or 7 calendar days. The fee depends on the duration, the item price and the scope you pick (local or international), and Vinted shows the exact amount at payment time. The bump is optional and the standard selling flow stays free (per Vinted's Price List, updated 10/08/2026).
 
 **What sells well on Vinted?**
 Clothing, shoes and accessories, especially in the low and mid-price range where a percentage fee would hurt most. The sub-$20 comparison shows the fee math on cheap items.
