@@ -77,3 +77,42 @@ ebay_ca:
   source_url: https://www.ebay.ca/help/selling/fees-credits-implications/selling-fees?id=4822
   scraped_date: "2026-12-03"
   verified: true
+
+depop_uk:
+  # Depop UK: no selling commission for UK-based sellers; the only line is
+  # Depop Payments processing. Fee rows transcribed from the official policy
+  # article (user-pasted 2026-11-12, recaptured via Zendesk API 2026-12-10).
+  currency_symbol: "£"
+  currency_code: GBP
+  final_value_percent: 0
+  per_order_fixed: 0
+  per_order_fixed_under_10: null
+  payment_percent: 2.9
+  payment_fixed: 0.30
+  listing_fee: 0
+  fee_base: item_plus_shipping
+  shipping_in_payout: true
+  tax_in_fee_base: true
+  tax_note: "The payment fee applies to the item price plus shipping and any applicable taxes; tax is not modeled here, so the real fee can run slightly higher."
+  source_url: https://depophelp.zendesk.com/hc/en-gb/articles/360001791127-Seller-fees-and-charges
+  scraped_date: "2026-12-10"
+  verified: true
+
+depop_au:
+  # Depop AU: same shape as Depop UK with the AU row of the same official
+  # policy table (2.6% + A$0.30).
+  currency_symbol: "A$"
+  currency_code: AUD
+  final_value_percent: 0
+  per_order_fixed: 0
+  per_order_fixed_under_10: null
+  payment_percent: 2.6
+  payment_fixed: 0.30
+  listing_fee: 0
+  fee_base: item_plus_shipping
+  shipping_in_payout: true
+  tax_in_fee_base: true
+  tax_note: "The payment fee applies to the item price plus shipping and any applicable taxes; tax is not modeled here, so the real fee can run slightly higher."
+  source_url: https://depophelp.zendesk.com/hc/en-gb/articles/360001791127-Seller-fees-and-charges
+  scraped_date: "2026-12-10"
+  verified: true
