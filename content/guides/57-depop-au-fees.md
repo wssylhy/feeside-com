@@ -4,14 +4,14 @@ primary_keyword: depop fees australia
 secondary_keywords: [depop fees calculator australia, does depop charge in australia, depop au selling fees]
 config_deps: []
 batch: 12
-verified_note: automatically captured 2026-12-10, pending human review
+platforms: [depop]
 title: Depop Australia Fees for Sellers (2026): No Selling Fee, 2.6% + A$0.30
-description: Australian sellers pay no Depop selling fee. Depop Payments processing is 2.6% plus A$0.30 of the item price plus shipping and taxes, and Boosting costs 8%. Captured from Depop's official policy 2026-12-10.
+description: Australian sellers pay no Depop selling fee. Depop Payments processing is 2.6% plus A$0.30 of the item price plus shipping and taxes, and Boosting costs 8%. Captured 2026-12-10, cross-checked by hand 2026-12-14.
 ---
 
 # Depop Australia Fees for Sellers (2026)
 
-> **How this page was made:** every rate below was automatically captured from Depop's official fee policy on 2026-12-10 ([Seller fees and charges](https://depophelp.zendesk.com/hc/en-gb/articles/360001791127-Seller-fees-and-charges), policy page states it was updated 2026-11-16). It has not yet passed our human cross-check. The US rates elsewhere on this site have.
+Every rate below was captured from Depop's official fee policy on 2026-12-10 ([Seller fees and charges](https://depophelp.zendesk.com/hc/en-gb/articles/360001791127-Seller-fees-and-charges), policy page states it was updated 2026-11-16) and cross-checked by hand against the same policy on 2026-12-14.
 
 ## The headline: no selling fee for Australian sellers
 

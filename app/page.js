@@ -62,6 +62,19 @@ export default function Home() {
         </div>
         <div className="card">
           <h3>
+            <Link href="/calculators/ebay-uk/">eBay UK · Australia · Canada calculators</Link>
+          </h3>
+          <p className="card-summary">
+            Regional eBay fee calculators:{' '}
+            <Link href="/calculators/ebay-uk/">eBay.co.uk</Link>,{' '}
+            <Link href="/calculators/ebay-au/">eBay.com.au</Link> and{' '}
+            <Link href="/calculators/ebay-ca/">eBay.ca</Link> — same verified-config math, in GBP,
+            AUD and CAD.
+          </p>
+          <span className="badge ok">verified against official pages</span>
+        </div>
+        <div className="card">
+          <h3>
             <Link href="/sheet/">Printable fee sheet — $1</Link>
           </h3>
           <p className="card-summary">

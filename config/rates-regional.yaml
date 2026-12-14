@@ -1,0 +1,79 @@
+# =============================================================================
+# config/rates-regional.yaml — regional fee configs (UK / AU / CA)
+#
+# Same schema and semantics as a config/rates.yaml platform block, so
+# lib/fees.js computeFees() runs on these objects unchanged. Currency is a
+# display concern only (currency_symbol / currency_code); all math is
+# currency-agnostic.
+#
+# Provenance: every number below was transcribed with its source sentence from
+# the official page captures in growth/captures/ (eBay UK/AU/CA collected by
+# the expansion-scan workflow on a US runner, 2026-12-03) and human [核]
+# PASSED 2026-12-14 against verification-pack-regional-2026-12-14.md.
+# Modelled simplification (disclosed on every page): the portion tier above
+# the per-item cap (£5,000 / $4,000 / $7,500) is not modelled in the
+# calculator — reseller-range prices stay inside the first tier; the guides
+# quote eBay's tier wording verbatim.
+# =============================================================================
+
+ebay_uk:
+  # Fee structure for sellers registered OUTSIDE the UK selling on eBay.co.uk.
+  # UK-based private sellers pay no final value fees (guides/51 quotes it).
+  currency_symbol: "£"
+  currency_code: GBP
+  final_value_percent: 12.8
+  per_order_fixed: 0.30
+  per_order_fixed_under_10: null
+  payment_percent: 0.42
+  payment_fixed: 0
+  listing_fee: 0.35
+  listing_fee_free_per_month: 300
+  fee_base: item_plus_shipping
+  shipping_in_payout: true
+  tax_in_fee_base: true
+  tax_note: "eBay also applies its percentage to the tax collected on the order (VAT where applicable). Tax is not modeled here, so the real fee runs a little higher."
+  source_url: https://www.ebay.co.uk/help/selling/fees-credits-implications/selling-fees?id=4822
+  scraped_date: "2026-12-03"
+  verified: true
+
+ebay_au:
+  # Transaction-fee structure that applies above the AU$25,000 rolling
+  # 12-month threshold, and to sellers registered outside Australia. AU-based
+  # non-Pro sellers under the threshold pay no transaction fees at all.
+  currency_symbol: "A$"
+  currency_code: AUD
+  final_value_percent: 13.4
+  per_order_fixed: 0.30
+  per_order_fixed_under_10: null
+  payment_percent: 0
+  payment_fixed: 0
+  listing_fee: 1.00
+  listing_fee_free_per_month: 250000
+  fee_base: item_plus_shipping
+  shipping_in_payout: true
+  tax_in_fee_base: true
+  tax_note: "eBay also applies its percentage to the tax collected on the order (GST where applicable). Tax is not modeled here, so the real fee runs a little higher."
+  source_url: https://www.ebay.com.au/help/selling/fees-credits-implications/selling-fees?id=4822
+  scraped_date: "2026-12-03"
+  verified: true
+
+ebay_ca:
+  # Standard non-Store seller on eBay.ca. Same shape as the US: 13.6% on the
+  # sale up to $7,500 per item (2.35% on the portion above — disclosed in the
+  # FAQ, not modeled), two-tier per-order fee, 250 free listings then $0.30.
+  currency_symbol: "$"
+  currency_code: CAD
+  final_value_percent: 13.6
+  per_order_fixed: 0.40
+  per_order_fixed_under_10: 0.30
+  payment_percent: 0
+  payment_fixed: 0
+  listing_fee: 0.30
+  listing_fee_free_per_month: 250
+  fee_base: item_plus_shipping
+  shipping_in_payout: true
+  tax_in_fee_base: true
+  tax_note: "eBay also applies its percentage to the sales tax collected on the order (HST/GST where applicable). Tax is not modeled here, so the real fee runs a little higher."
+  source_url: https://www.ebay.ca/help/selling/fees-credits-implications/selling-fees?id=4822
+  scraped_date: "2026-12-03"
+  verified: true

@@ -4,14 +4,14 @@ primary_keyword: etsy fees uk
 secondary_keywords: [etsy fees uk 2026, etsy uk selling fees, etsy regulatory operating fee uk, does etsy uk charge fees]
 config_deps: []
 batch: 12
-verified_note: automatically captured 2026-12-10, pending human review
+platforms: [etsy]
 title: Etsy UK Fees for Sellers (2026): Listing, Transaction and the UK Extras
-description: Etsy UK charges $0.20 per listing, a 6.5% transaction fee, 4% plus £0.20 payment processing, and a 0.48% UK regulatory operating fee. Rates captured from Etsy's official UK help pages on 2026-12-10.
+description: Etsy UK charges $0.20 per listing, a 6.5% transaction fee, 4% plus £0.20 payment processing, and a 0.48% UK regulatory operating fee. Captured 2026-12-10, cross-checked by hand 2026-12-14.
 ---
 
 # Etsy UK Fees for Sellers (2026)
 
-> **How this page was made:** every rate below was automatically captured from Etsy's official UK help centre on 2026-12-10 ([fees and taxes for selling](https://help.etsy.com/hc/en-gb/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy), [payment processing fees](https://help.etsy.com/hc/en-gb/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy), [regulatory operating fee](https://help.etsy.com/hc/en-gb/articles/1500011073202-What-is-a-Regulatory-Operating-Fee)). It has not yet passed our human cross-check. The US rates elsewhere on this site have.
+Every rate below was captured from Etsy's official UK help centre on 2026-12-10 ([fees and taxes for selling](https://help.etsy.com/hc/en-gb/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy), [payment processing fees](https://help.etsy.com/hc/en-gb/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy), [regulatory operating fee](https://help.etsy.com/hc/en-gb/articles/1500011073202-What-is-a-Regulatory-Operating-Fee)) and cross-checked by hand against the same pages on 2026-12-14.
 
 ## What Etsy charges UK sellers, line by line
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { computeFees, money, sellerReceivesShipping } from '../lib/fees';
+import { computeFees, toCents, sellerReceivesShipping } from '../lib/fees';
 
 const PENDING_NOTE =
   'Fee data is pending collection and cross-check — numbers unlock as soon as they pass.';
@@ -9,7 +9,15 @@ const PENDING_NOTE =
 // Client calculator. Receives one platform's rates from a server component;
 // renders numbers ONLY when the config supplies them, never otherwise. All
 // math lives in lib/fees.js (shared with the compare table and the guides).
-export default function FeeCalculator({ label, rates }) {
+// Regional variants (eBay UK/AU/CA) pass currencySymbol/currencyCode and may
+// relabel the payment line (eBay UK's 0.42% regulatory operating fee).
+export default function FeeCalculator({
+  label,
+  rates,
+  currencySymbol = '$',
+  currencyCode = 'USD',
+  payLineLabel,
+}) {
   const [price, setPrice] = useState('');
   const [shipping, setShipping] = useState('0');
   const [paidListings, setPaidListings] = useState(false);
@@ -17,6 +25,7 @@ export default function FeeCalculator({ label, rates }) {
   const r = rates || {};
   const hasCore = r.final_value_percent != null && r.payment_percent != null;
   const receivesShip = sellerReceivesShipping(r);
+  const fmt = (x) => currencySymbol + toCents(x).toFixed(2);
 
   const p = parseFloat(price) || 0;
   const s = parseFloat(shipping) || 0;
@@ -27,7 +36,7 @@ export default function FeeCalculator({ label, rates }) {
   const fvLabel =
     `Final value fee (${r.final_value_percent}%` +
     (r.fee_base === 'item_only' ? ' of the item price' : ' of the sale total') +
-    (minC != null ? (thr != null ? `, flat ${money(minC)} under $${thr}` : `, min ${money(minC)}`) : '') +
+    (minC != null ? (thr != null ? `, flat ${fmt(minC)} under ${currencySymbol}${thr}` : `, min ${fmt(minC)}`) : '') +
     ')';
   const freeListings = Number(r.listing_fee_free_per_month) || 0;
 
@@ -43,7 +52,7 @@ export default function FeeCalculator({ label, rates }) {
 
       <div className="fields">
         <label>
-          Sale price (USD)
+          Sale price ({currencyCode})
           <input
             inputMode="decimal"
             value={price}
@@ -54,7 +63,7 @@ export default function FeeCalculator({ label, rates }) {
         </label>
         {receivesShip ? (
           <label>
-            Shipping charged (USD)
+            Shipping charged ({currencyCode})
             <input
               inputMode="decimal"
               value={shipping}
@@ -73,9 +82,9 @@ export default function FeeCalculator({ label, rates }) {
         <>
           <table className="breakdown">
             <tbody>
-              <tr><td>{fvLabel}</td><td className="num">−{money(out.fv)}</td></tr>
-              <tr><td>Fixed fee per order{out.tiered ? ' (order of $10 or less)' : ''}</td><td className="num">−{money(out.fixed)}</td></tr>
-              <tr><td>Payment processing ({r.payment_percent}%)</td><td className="num">−{money(out.pay)}</td></tr>
+              <tr><td>{fvLabel}</td><td className="num">−{fmt(out.fv)}</td></tr>
+              <tr><td>Fixed fee per order{out.tiered ? ` (order of ${currencySymbol}10 or less)` : ''}</td><td className="num">−{fmt(out.fixed)}</td></tr>
+              <tr><td>{payLineLabel || `Payment processing (${r.payment_percent}%)`}</td><td className="num">−{fmt(out.pay)}</td></tr>
               {freeListings ? (
                 <tr>
                   <td>
@@ -86,24 +95,26 @@ export default function FeeCalculator({ label, rates }) {
                         checked={paidListings}
                         onChange={(e) => setPaidListings(e.target.checked)}
                       />
-                      I&apos;ve used up my {freeListings} free listings this month
+                      {freeListings > 9999
+                        ? 'I charge listing fees (over the monthly free allowance)'
+                        : `I've used up my ${freeListings} free listings this month`}
                     </label>
                   </td>
-                  <td className="num">−{money(out.listing)}</td>
+                  <td className="num">−{fmt(out.listing)}</td>
                 </tr>
               ) : (
-                <tr><td>Listing fee</td><td className="num">−{money(out.listing)}</td></tr>
+                <tr><td>Listing fee</td><td className="num">−{fmt(out.listing)}</td></tr>
               )}
             </tbody>
           </table>
           {p > 0 ? (
-            <p className="net">You keep: <strong>{money(out.net)}</strong></p>
+            <p className="net">You keep: <strong>{fmt(out.net)}</strong></p>
           ) : (
             <p className="net meta-line">Enter a price to see what you keep.</p>
           )}
           {receivesShip && s > 0 && (
             <p className="meta-line">
-              Includes the {money(s)} shipping charged. The cost of the label is not deducted.
+              Includes the {fmt(s)} shipping charged. The cost of the label is not deducted.
             </p>
           )}
         </>
@@ -117,8 +128,9 @@ export default function FeeCalculator({ label, rates }) {
       </p>
       {r.tax_in_fee_base === true && (
         <p className="meta-line">
-          {label} also applies its percentage to the sales tax collected on the order. Tax varies by
-          state and is not included here, so the real fee runs a little higher.
+          {r.tax_note ||
+            `${label} also applies its percentage to the sales tax collected on the order. Tax varies by
+          state and is not included here, so the real fee runs a little higher.`}
         </p>
       )}
     </div>

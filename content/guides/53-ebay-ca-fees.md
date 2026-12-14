@@ -4,14 +4,14 @@ primary_keyword: ebay fees canada
 secondary_keywords: [ebay fee calculator canada, ebay ca selling fees, how much does ebay take in canada]
 config_deps: []
 batch: 10
-verified_note: automatically captured 2026-12-03, pending human review
+platforms: [ebay]
 title: eBay Canada Fees — 13.6% Plus $0.30, Almost the Same as the US
-description: eBay.ca takes 13.6% on most categories up to $7,500, then 2.35%, with a per-order fee of $0.30 or $0.40. Captured from eBay's official page 2026-12-03.
+description: eBay.ca takes 13.6% on most categories up to $7,500, then 2.35%, with a per-order fee of $0.30 or $0.40. Captured from eBay's official page 2026-12-03 and cross-checked by hand 2026-12-14.
 ---
 
 # eBay Canada Fees: The Structure Is Almost Identical to the US (2026)
 
-> **How this page was made:** every rate below was automatically captured from eBay Canada's official fee page on 2026-12-03 ([ebay.ca selling fees](https://www.ebay.ca/help/selling/fees-credits-implications/selling-fees?id=4822)). It has not yet passed our human cross-check — the US rates elsewhere on this site have. All dollar amounts are CAD.
+Every rate below was captured from eBay Canada's official fee page on 2026-12-03 ([ebay.ca selling fees](https://www.ebay.ca/help/selling/fees-credits-implications/selling-fees?id=4822)) and cross-checked by hand, against the US fee page as well, on 2026-12-14. All dollar amounts are CAD.
 
 ## The two fees, same shape as the US
 
@@ -37,6 +37,6 @@ On most categories, 13.6% of the total sale up to $7,500 per item, 2.35% above t
 250 per month, then $0.30 per listing, charged again on each relist.
 
 **Is the Canadian final value fee the same as the US?**
-The headline 13.6% is the same, but the Canadian structure splits at $7,500 per item into a lower 2.35% band — the US most-categories rate applies the full percentage to the whole sale.
+Essentially yes. The headline 13.6% is the same, and both sites split at $7,500 per item into a lower 2.35% band. The two-tier per-order fee ($0.30 on orders of $10.00 or less, $0.40 above) is identical too. The main difference is the currency: everything on eBay.ca is in Canadian dollars.
 
-Internal links: eBay fee calculator (#2) · eBay fees by category (#48) · fees comparison table (#8)
+Internal links: eBay Canada fee calculator (#20) · eBay fees by category (#48) · eBay fee calculator (#2) · fees comparison table (#8)

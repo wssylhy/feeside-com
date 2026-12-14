@@ -4,14 +4,14 @@ primary_keyword: ebay fees australia
 secondary_keywords: [ebay fee calculator australia, ebay australia private seller fees, does ebay australia charge fees]
 config_deps: []
 batch: 10
-verified_note: automatically captured 2026-12-03, pending human review
+platforms: [ebay]
 title: eBay Australia Fees — Free Selling Under $25,000, Pro Plan Rates Beyond
-description: eBay.com.au is free for AU-based non-Pro sellers under $25,000 trailing sales. Above it, 13.4% plus $0.30 per order. Captured from eBay's official page 2026-12-03.
+description: eBay.com.au is free for AU-based non-Pro sellers under $25,000 trailing sales. Above it, 13.4% plus $0.30 per order. Captured from eBay's official page 2026-12-03 and cross-checked by hand 2026-12-14.
 ---
 
 # eBay Australia Fees: Free Selling, Pro Plans, and the $25,000 Line (2026)
 
-> **How this page was made:** every rate below was automatically captured from eBay Australia's official fee page on 2026-12-03 ([ebay.com.au selling fees](https://www.ebay.com.au/help/selling/fees-credits-implications/selling-fees?id=4822), page states "Last updated: 9 October 2026"). It has not yet passed our human cross-check — the US rates elsewhere on this site have.
+Every rate below was captured from eBay Australia's official fee page on 2026-12-03 ([ebay.com.au selling fees](https://www.ebay.com.au/help/selling/fees-credits-implications/selling-fees?id=4822), page states "Last updated: 9 October 2026") and cross-checked by hand against the same page on 2026-12-14.
 
 ## The headline: most Australian sellers pay nothing
 
@@ -19,13 +19,12 @@ Selling on eBay.com.au is free for Australia-based sellers who are not on a Pro 
 
 ## When fees come back
 
-The transaction fee structure applies when any of these is true:
+The transaction fee structure applies when either of these is true:
 
-- Your sales over the past 12 months went above $25,000.
+- Your sales over the past 12 months went above $25,000 (the Pro Starter plan, with no monthly cost, then applies).
 - Your registration address is outside Australia.
-- The item is delivered to an address outside Australia.
 
-In those cases the fee on most categories is 13.4% of the total amount of the sale up to $4,000, then 2.5% on the portion above $4,000, plus $0.30 per order (all including GST). NFTs take 5.5%, and the Services category is a flat $44.00.
+In those cases the fee on most categories is 13.4% of the total amount of the sale up to $4,000, then 2.5% on the portion above $4,000, plus $0.30 per order (all including GST). NFTs take 5.5%, and the Services category is a flat $44.00. Delivering to an address outside Australia is a separate charge, not part of this structure: a 3% international sales fee on the total amount of the sale. The [eBay Australia fee calculator](#15) works the transaction-fee structure out for any price.
 
 ## Other dates worth knowing
 
@@ -44,4 +43,4 @@ Not for Australia-based, non-Pro sellers under the $25,000 rolling 12-month thre
 **Is there a separate Pro plan fee structure?**
 Yes — eBay Australia sells Pro plans, and they carry their own transaction fee terms on eBay's official pages.
 
-Internal links: eBay fee calculator (#2) · eBay fees by category (#48) · fees comparison table (#8)
+Internal links: eBay Australia fee calculator (#15) · eBay fees by category (#48) · eBay fee calculator (#2) · fees comparison table (#8)

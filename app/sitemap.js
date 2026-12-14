@@ -1,4 +1,4 @@
-import { loadRates, PLATFORM_LABELS } from '../lib/rates';
+import { loadRates, loadRegional, PLATFORM_LABELS, REGIONAL_LABELS } from '../lib/rates';
 import { guideIndex } from '../lib/guides';
 import { SITE } from '../lib/seo';
 
@@ -20,6 +20,18 @@ export default function sitemap() {
       const checked = rates[key] && rates[key].scraped_date;
       return {
         url: `${SITE.url}/calculators/${key}/`,
+        changeFrequency: 'weekly',
+        priority: 0.8,
+        ...(checked ? { lastModified: checked } : {}),
+      };
+    }),
+    ...REGIONAL_LABELS.map(({ key, slug }) => {
+      let checked = null;
+      try {
+        checked = loadRegional(key).scraped_date;
+      } catch {}
+      return {
+        url: `${SITE.url}/calculators/${slug}/`,
         changeFrequency: 'weekly',
         priority: 0.8,
         ...(checked ? { lastModified: checked } : {}),

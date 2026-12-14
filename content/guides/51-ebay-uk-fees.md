@@ -1,17 +1,17 @@
 ---
 page_type: qa
 primary_keyword: ebay fees uk
-secondary_keywords: [ebay fees calculator uk, ebay uk private seller fees, does ebay uk charge fees]
+secondary_keywords: [ebay fees calculator uk, ebay uk private seller fees, does ebay uk charge fees, ebay uk fees for non-uk sellers]
 config_deps: []
 batch: 10
-verified_note: automatically captured 2026-12-03, pending human review
+platforms: [ebay]
 title: eBay UK Fees for Private Sellers — Free Selling, 300 Free Listings
-description: UK-based private sellers pay no final value fees on eBay.co.uk. 300 free listings a month, then £0.35. Rates captured from eBay's official page 2026-12-03.
+description: UK-based private sellers pay no final value fees on eBay.co.uk. 300 free listings a month, then £0.35. Rates captured from eBay's official page 2026-12-03 and cross-checked by hand 2026-12-14.
 ---
 
 # eBay UK Fees for Private Sellers (2026)
 
-> **How this page was made:** every rate below was automatically captured from eBay's official UK fee page on 2026-12-03 ([ebay.co.uk selling fees](https://www.ebay.co.uk/help/selling/fees-credits-implications/selling-fees?id=4822), page states "Last updated on 1 December, 2026"). It has not yet passed our human cross-check — the US rates elsewhere on this site have.
+Every rate below was captured from eBay's official UK fee page on 2026-12-03 ([ebay.co.uk selling fees](https://www.ebay.co.uk/help/selling/fees-credits-implications/selling-fees?id=4822), page states "Last updated on 1 December, 2026") and cross-checked by hand against the same page on 2026-12-14.
 
 ## The headline: selling is free for UK private sellers
 
@@ -26,7 +26,7 @@ It is free for UK-based private sellers to sell on eBay.co.uk. No final value fe
 
 ## If you are based outside the UK
 
-Private sellers registered elsewhere pay a final value fee of 12.8% of the total amount of the sale (item price, postage and applicable taxes included) plus £0.30 per order. For a single item that sells above £5,000, the portion above £5,000 is charged at 3% instead of 12.8%. Men's and Women's Trainers categories have their own rate (8% plus £0.30 when the item sells at £100 or more).
+Private sellers registered elsewhere pay a final value fee of 12.8% of the total amount of the sale (item price, postage and applicable taxes included) plus £0.30 per order, and on top of that a regulatory operating fee of 0.42% calculated on the same total. For a single item that sells above £5,000, the portion above £5,000 is charged at 3% instead of 12.8%. Men's and Women's Trainers categories have their own rate (8% plus £0.30 when the item sells at £100 or more). The [eBay UK fee calculator](#14) works this structure out for any price.
 
 ## FAQ
 
@@ -38,5 +38,7 @@ For UK-based private sellers, yes — no final value fees on sales, with motors 
 
 **Do these rates apply to business sellers?**
 No — business sellers, vehicles and eBay Live have separate fee pages on eBay.co.uk.
+
+Internal links: eBay UK fee calculator (#14) · eBay fees by category (#48) · eBay fee calculator (#2) · how much eBay takes (#9)
 
 Internal links: eBay fee calculator (#2) · eBay fees by category (#48) · fees comparison table (#8)

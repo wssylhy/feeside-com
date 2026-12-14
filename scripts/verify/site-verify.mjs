@@ -258,6 +258,80 @@ for (const [key, total, want] of [['cards', 10070, 1054.55], ['most', 424, 58.06
 }
 ok('ebay category worked examples');
 
+// 1b. Regional configs (config/rates-regional.yaml): eBay UK/AU/CA blocks in
+// the platform schema, so the same grid test runs against lib/fees.js computeFees.
+const readRegional = () => {
+  const root = {};
+  const stack = [{ indent: -1, node: root }];
+  for (const raw of fs.readFileSync(path.join(ROOT, 'config', 'rates-regional.yaml'), 'utf8').split(/\r?\n/)) {
+    const line = raw.replace(/(^|\s)#.*$/, '');
+    if (!line.trim()) continue;
+    const indent = line.match(/^\s*/)[0].length;
+    const m = line.match(/^\s*([A-Za-z0-9_-]+):\s*(.*)$/);
+    if (!m) continue;
+    while (stack.length && indent <= stack[stack.length - 1].indent) stack.pop();
+    const parent = stack[stack.length - 1].node;
+    if (m[2] === '') { parent[m[1]] = {}; stack.push({ indent, node: parent[m[1]] }); }
+    else parent[m[1]] = /^-?\d+(\.\d+)?$/.test(m[2]) ? Number(m[2]) : m[2] === 'true' ? true : m[2] === 'false' ? false : m[2] === 'null' ? null : m[2].replace(/^"|"$/g, '');
+  }
+  return root;
+};
+const REG = readRegional();
+const REG_KEYS = ['ebay_uk', 'ebay_au', 'ebay_ca'];
+const rNum = (p, k) => Number(REG[p][k]);
+const regLines = (p, i, s) => {
+  const t = i + s;
+  return {
+    fv: (t * rNum(p, 'final_value_percent')) / 100,
+    fixed: t <= 10 && REG[p].per_order_fixed_under_10 != null ? rNum(p, 'per_order_fixed_under_10') : rNum(p, 'per_order_fixed'),
+    pay: (t * rNum(p, 'payment_percent')) / 100 + rNum(p, 'payment_fixed'),
+  };
+};
+let regGrid = 0;
+for (const p of REG_KEYS) {
+  if (REG[p].verified !== true) bad('regional config', `${p} not verified`);
+  for (const i of items) for (const s of ships) for (const paid of [false, true]) {
+    const a = site.computeFees(REG[p], i, s, { paidListings: paid });
+    const regListing = REG[p].listing_fee_free_per_month && !paid ? 0 : rNum(p, 'listing_fee');
+    const l = regLines(p, i, s);
+    const eFee = r2(r2(l.fv) + r2(l.fixed) + r2(l.pay) + r2(regListing));
+    const eNet = r2(i + s - eFee);
+    regGrid++;
+    if (r2(a.fee) !== eFee || r2(a.net) !== eNet) {
+      bad('regional fee grid', `${p} item ${i} ship ${s} paid ${paid}: site fee ${r2(a.fee)} net ${r2(a.net)} vs independent ${eFee} / ${eNet}`);
+    }
+  }
+  ok(`regional fee grid ${p}: ${items.length * ships.length * 2} cases`);
+}
+if (!CATS.meta || CATS.meta.verified !== true) bad('ebay-categories', 'meta.verified not flipped after [核]');
+else ok('ebay-categories verified flag');
+
+// [核] 2026-12-14: banners must be gone from the flipped pages, and the two
+// cross-check errors found while building the pack must stay fixed.
+const FLIPPED = {
+  'guides/ebay-uk-fees/': [/pending human review/i, /automatically captured/i, /not yet passed our human cross-check/i],
+  'guides/ebay-au-fees/': [/pending human review/i, /automatically captured/i, /not yet passed our human cross-check/i, /is delivered to an address outside Australia/],
+  'guides/ebay-ca-fees/': [/pending human review/i, /automatically captured/i, /not yet passed our human cross-check/i, /applies the full percentage to the whole sale/],
+  'guides/etsy-uk-fees/': [/pending human review/i, /automatically captured/i, /not yet passed our human cross-check/i],
+  'guides/depop-uk-fees/': [/pending human review/i, /automatically captured/i, /not yet passed our human cross-check/i],
+  'guides/depop-au-fees/': [/pending human review/i, /automatically captured/i, /not yet passed our human cross-check/i],
+};
+for (const [slug, patterns] of Object.entries(FLIPPED)) {
+  if (!exists(path.join(OUT, slug, 'index.html'))) { bad(slug, 'missing from build'); continue; }
+  const text = pageText(htmlOf(path.join(slug, 'index.html')));
+  for (const re of patterns) if (re.test(text)) bad(slug, `[核] leftover or regression: ${re}`);
+  ok(`${slug}: [核] flip checks`);
+}
+// New regional calculator pages: built, clean, in the sitemap.
+const SITEMAP_TXT = fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8');
+for (const slug of ['calculators/ebay-uk', 'calculators/ebay-au', 'calculators/ebay-ca']) {
+  if (!exists(path.join(OUT, slug, 'index.html'))) { bad(slug, 'regional calculator missing from build'); continue; }
+  const text = pageText(htmlOf(path.join(slug, 'index.html')));
+  if (/\{\{/.test(text)) bad(slug, 'unrendered placeholder');
+  if (!SITEMAP_TXT.includes('/' + slug + '/')) bad(slug, 'missing from sitemap.xml');
+  ok(`${slug}: regional calculator checks`);
+}
+
 // 2. Every guide: each placeholder and each table cell renders the expected value.
 const files = fs.readdirSync(GUIDES).filter((f) => f.endsWith('.md'));
 const hardcoded = {};
@@ -341,6 +415,7 @@ const GUIDE_GUARDS = [
   [/its own calculator/i, 'claim of a calculator that does not exist'],
   [/\$1\.93/, 'eBay $12 fee tier error ($1.93)'],
   [/\$54\.05 versus \$46/, 'Etsy vs Vinted mixed-up example'],
+  [/\]\(#?\d|is delivered to an address outside Australia/, 'raw markdown link leak or AU delivery-fee regression'],
 ];
 for (const p of pages) {
   const html = htmlOf(p);
