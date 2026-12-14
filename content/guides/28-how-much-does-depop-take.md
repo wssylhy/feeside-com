@@ -61,4 +61,4 @@ Yes. The payment processing fee applies to the item price plus the shipping the 
 **Is Depop cheaper than Poshmark?**
 Yes. Depop's fee is lower than Poshmark's at every price in the tables on the side-by-side page, even though Poshmark's {{rates.poshmark.final_value_percent}}% commission ignores shipping.
 
-Internal links: Depop fee calculator (#6) · how much Poshmark takes (#13) · Poshmark vs Depop fees (#30) · Depop vs Mercari fees (#18) · Vinted vs Depop fees (#12) · Depop Boosting cost (#39)
+Internal links: Depop fee calculator (#6) · Depop UK fee calculator (#58) · Depop Australia fee calculator (#59) · how much Poshmark takes (#13) · Depop Boosting cost (#39)

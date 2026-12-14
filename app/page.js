@@ -62,14 +62,16 @@ export default function Home() {
         </div>
         <div className="card">
           <h3>
-            <Link href="/calculators/ebay-uk/">eBay UK · Australia · Canada calculators</Link>
+            <Link href="/calculators/ebay-uk/">UK · Australia · Canada · Depop UK/AU calculators</Link>
           </h3>
           <p className="card-summary">
-            Regional eBay fee calculators:{' '}
+            Regional fee calculators:{' '}
             <Link href="/calculators/ebay-uk/">eBay.co.uk</Link>,{' '}
-            <Link href="/calculators/ebay-au/">eBay.com.au</Link> and{' '}
-            <Link href="/calculators/ebay-ca/">eBay.ca</Link> — same verified-config math, in GBP,
-            AUD and CAD.
+            <Link href="/calculators/ebay-au/">eBay.com.au</Link>,{' '}
+            <Link href="/calculators/ebay-ca/">eBay.ca</Link>,{' '}
+            <Link href="/calculators/depop-uk/">Depop UK</Link> and{' '}
+            <Link href="/calculators/depop-au/">Depop AU</Link> — same verified-config math, in
+            GBP, AUD and CAD.
           </p>
           <span className="badge ok">verified against official pages</span>
         </div>

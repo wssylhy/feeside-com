@@ -59,4 +59,4 @@ No. The fee is charged on the sale, not on the listing.
 **How much does Depop take on a boosted sale?**
 Payment processing of {{rates.depop.payment_percent}}% + {{rates.depop.payment_fixed}} plus {{rates.depop.boosting_percent}}% of the sale. On a $40 sale that is {{calc:boosted:depop:40}} in total.
 
-Internal links: Depop fee calculator (#6) · how much Depop takes (#28) · eBay vs Depop fees (#33) · Etsy vs Depop fees (#37)
+Internal links: Depop fee calculator (#6) · how much Depop takes (#28) · Depop UK fee calculator (#58) · Depop Australia fee calculator (#59) · eBay vs Depop fees (#33) · Etsy vs Depop fees (#37)
