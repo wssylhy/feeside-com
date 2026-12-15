@@ -1,0 +1,105 @@
+name: checkout-probe
+
+# What a US buyer sees on the live Creem checkout for the $1 Fee Sheet
+# (2026-12-15). Read-only: loads the public payment link in headless Chromium
+# on a US runner and prints the visible payment options to the job log. Nothing
+# is submitted, so no order or charge is created.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest # GitHub-hosted runner (US)
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install headless Chromium
+        run: |
+          npm init -y >/dev/null 2>&1
+          npm i playwright >/dev/null 2>&1
+          npx playwright install --with-deps chromium >/dev/null 2>&1
+
+      - name: Raw HTML (no JavaScript)
+        env:
+          URL: https://www.creem.io/payment/prod_23DRK0OS2hZxIkQhlQHg0j
+        run: |
+          curl -sL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36" "$URL" -o raw.html
+          echo "bytes: $(wc -c < raw.html)"
+          for k in "apple_pay" "applepay" "apple pay" "google_pay" "googlepay" "google pay" "paypal" "alipay" "wechat" "cash app" "cashapp" "klarna" "stripe" "card"; do
+            echo "$k: $(grep -oi "$k" raw.html | wc -l)"
+          done
+
+      - name: Probe checkout (US runner)
+        env:
+          URL: https://www.creem.io/payment/prod_23DRK0OS2hZxIkQhlQHg0j
+        run: |
+          cat > probe.mjs <<'EOF'
+          import { chromium, devices } from 'playwright';
+          const URL = process.env.URL;
+          const browser = await chromium.launch();
+          const log = (...a) => console.log(...a);
+          const targets = [
+            ['desktop', { viewport: { width: 1280, height: 900 }, locale: 'en-US', timezoneId: 'America/New_York' }],
+            ['mobile', { ...devices['iPhone 13'], locale: 'en-US', timezoneId: 'America/New_York' }],
+          ];
+          for (const [name, opts] of targets) {
+            const ctx = await browser.newContext(opts);
+            const page = await ctx.newPage();
+            const hits = [];
+            page.on('response', (r) => {
+              const u = r.url();
+              if (/\.(png|jpg|jpeg|svg|woff2?|css|ico|gif|webp)(\?|$)/.test(u)) return;
+              if (/api|checkout|pay|wallet|stripe/i.test(u)) hits.push(r.status() + ' ' + u.slice(0, 150));
+            });
+            await page.goto(URL, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch((e) => log('goto:', String(e).slice(0, 200)));
+            await page.waitForTimeout(10000);
+            log('=== ' + name + ' ===');
+            log('final url:', page.url());
+            log('title:', await page.title());
+            const info = await page.evaluate(() => {
+              const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length);
+              return {
+                text: document.body.innerText,
+                buttons: [...document.querySelectorAll('button, [role=button], a, [role=tab]')].filter(vis).map((e) => (e.innerText || e.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim()).filter(Boolean).slice(0, 60),
+                inputs: [...document.querySelectorAll('input, select')].map((e) => [e.tagName, e.type, e.name, e.placeholder, e.autocomplete].join('|')),
+                iframes: [...document.querySelectorAll('iframe')].map((f) => (f.title || '') + ' :: ' + (f.src || '').slice(0, 140)),
+                html: document.documentElement.outerHTML,
+              };
+            });
+            log('--- visible text ---');
+            log(info.text.slice(0, 5000));
+            log('--- buttons and links ---');
+            log(info.buttons.join(' / ').slice(0, 2500));
+            log('--- inputs ---');
+            log(info.inputs.join(' ; ').slice(0, 1500));
+            log('--- iframes ---');
+            log(info.iframes.join('\n'));
+            log('--- payment keywords in DOM ---');
+            for (const k of ['apple pay', 'apple_pay', 'applepay', 'google pay', 'google_pay', 'googlepay', 'paypal', 'alipay', 'wechat', 'cash app', 'cashapp', 'klarna', 'afterpay', 'venmo', 'stripe', 'card number', 'credit card', 'debit card']) {
+              const n = (info.html.toLowerCase().match(new RegExp(k.replace(/ /g, '[ _]?'), 'g')) || []).length;
+              if (n) log('  ' + k + ': ' + n);
+            }
+            log('--- api and payment requests ---');
+            log([...new Set(hits)].slice(0, 70).join('\n'));
+            await page.screenshot({ path: 'checkout-' + name + '.png', fullPage: true });
+            await ctx.close();
+          }
+          await browser.close();
+          EOF
+          node probe.mjs
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: checkout-probe-${{ github.run_id }}
+          path: checkout-*.png
+          if-no-files-found: ignore
+          retention-days: 7
