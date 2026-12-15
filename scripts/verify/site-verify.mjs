@@ -100,11 +100,13 @@ const iEbayCat = (key, total) => {
 // ------------------------------------------------------------- expected text
 // Render one placeholder to the exact string the page must contain.
 function expected(full) {
-  let m = full.match(/^\$?\{\{rates\.([a-z]+)\.([a-z0-9_]+)\}\}$/);
+  let m = full.match(/^\$?\{\{rates\.([a-z_]+)\.([a-z0-9_]+)\}\}$/);
   if (m) {
-    const v = R[m[1]][m[2]];
+    const src = R[m[1]] || REG[m[1]];
+    const v = src ? src[m[2]] : undefined;
     if (v === undefined) return 'pending verification';
-    return MONEY_FIELDS.has(m[2]) ? usd(Number(v)) : String(v);
+    if (MONEY_FIELDS.has(m[2]) && typeof v === 'number') return usdK(m[1], Number(v));
+    return String(v);
   }
   m = full.match(/^\$?\{\{cat:([a-z]+)\.([a-z0-9_]+)\}\}$/);
   if (m) {
@@ -117,12 +119,18 @@ function expected(full) {
     const [, kind, key, a, b] = m;
     const item = Number(a);
     const ship = Number(b) || 0;
-    const feeR = (p) => r2(iFee(p, item, ship));
-    const inflow = (p) => (receivesShip(p) ? item + ship : item);
+    const feeR = (p) => {
+      if (isRegKey(p)) {
+        const l = regLines(p, item, ship);
+        return r2(r2(l.fv) + r2(l.fixed) + r2(l.pay));
+      }
+      return r2(iFee(p, item, ship));
+    };
+    const inflow = (p) => (isRegKey(p) || receivesShip(p) ? item + ship : item);
     switch (kind) {
-      case 'fee': return usd(feeR(key));
-      case 'keep': return usd(inflow(key) - feeR(key));
-      case 'net': return usd(item - feeR(key));
+      case 'fee': return usdK(key, feeR(key));
+      case 'keep': return usdK(key, inflow(key) - feeR(key));
+      case 'net': return usdK(key, item - feeR(key));
       case 'pct': return ((feeR(key) / item) * 100).toFixed(1) + '%';
       case 'gap': { const [x, y] = key.split('_'); return usd(feeR(x) - feeR(y)); }
       case 'boost': return usd((item * num(key, 'boosting_percent')) / 100);
@@ -277,8 +285,14 @@ const readRegional = () => {
   return root;
 };
 const REG = readRegional();
-const REG_KEYS = ['ebay_uk', 'ebay_au', 'ebay_ca'];
+const REG_KEYS = ['ebay_uk', 'ebay_au', 'ebay_ca', 'depop_uk', 'depop_au'];
 const rNum = (p, k) => Number(REG[p][k]);
+// Regional blocks join the placeholder namespace: keys like ebay_uk resolve
+// against REG when the US rates have no such platform, and money renders with
+// the block's currency symbol instead of "$".
+const isRegKey = (p) => !R[p] && REG[p] != null;
+const symOf = (p) => (R[p] ? '$' : REG[p] && REG[p].currency_symbol ? String(REG[p].currency_symbol) : '$');
+const usdK = (p, x) => symOf(p) + r2(x).toFixed(2);
 const regLines = (p, i, s) => {
   const t = i + s;
   return {

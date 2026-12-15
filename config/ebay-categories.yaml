@@ -18,7 +18,10 @@ meta:
   source_url: https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822
   collected: "2026-11-24"
   run_id: 45305958188
-  verified: false
+  # Human cross-check PASSED 2026-12-14 (verification pack, 48 guide numbers
+  # matched eBay's own worked examples). A flip made the same day was lost in
+  # a push clobber incident and re-applied here on 2026-12-15.
+  verified: true
 
 insertion:
   standard: "First 250 listings free per month, then $0.35 per listing"
