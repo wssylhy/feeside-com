@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import FeeCalculator from '../../../components/FeeCalculator';
+import SheetCta from '../../../components/SheetCta';
 import { guideSlugs, loadGuide, platformsForGuide } from '../../../lib/guides';
 import { loadPlatform } from '../../../lib/rates';
 import { jsonLd, articleJsonLd, breadcrumbJsonLd, og } from '../../../lib/seo';
@@ -43,6 +44,10 @@ export default async function GuidePage({ params }) {
   const firstP = guide.html.match(/^([\s\S]*?<\/p>)/);
   const intro = firstP ? firstP[0] : '';
   const rest = firstP ? guide.html.slice(intro.length) : guide.html;
+  // The purchase entry closes the answer, ahead of the related-links list.
+  const relAt = rest.lastIndexOf('<h2>Related guides</h2>');
+  const body = relAt >= 0 ? rest.slice(0, relAt) : rest;
+  const related = relAt >= 0 ? rest.slice(relAt) : '';
   const updated = longDate(guide.updated);
 
   return (
@@ -75,7 +80,9 @@ export default async function GuidePage({ params }) {
             ))}
           </div>
         )}
-        <div dangerouslySetInnerHTML={{ __html: rest }} />
+        <div dangerouslySetInnerHTML={{ __html: body }} />
+        <SheetCta />
+        {related && <div dangerouslySetInnerHTML={{ __html: related }} />}
       </article>
     </>
   );

@@ -420,6 +420,7 @@ const GUARDS = [
   [/roughly X|\$XX|\$YY\.|YY\.YY/i, 'template placeholder (X / $XX)'],
   [/待采集/, 'pending placeholder'],
   [/\(\d{3}-[a-z-]+\)/, 'raw internal reference like (020-vinted-fees-uk)'],
+  [/\bNaN\b|\bundefined\b|\bInfinity\b/, 'JavaScript leak (NaN / undefined / Infinity) on the page'],
 ];
 const GUIDE_GUARDS = [
   [/per 30-day|every 30 days|30-day cycle|30-day listing/i, 'eBay "30-day" insertion claim (official page does not say this)'],
@@ -504,6 +505,49 @@ ok(`links: ${pages.length} pages, all internal links resolve, all pages reachabl
     if (!s || !text.includes(s)) bad('index.html', `fee summary for ${p} missing or empty`);
   }
   ok('home page fee summaries');
+}
+
+// 7. Purchase path (2026-12-16): every guide, calculator and the compare page
+// carries the shared entry, and /sheet and /buy open checkout in the same tab.
+{
+  const ctaPages = pages.filter((p) => /^(guides\/[^/]+|calculators\/[^/]+|compare)\/index\.html$/.test(p));
+  for (const p of ctaPages) {
+    if (!/class="sheet-cta"[\s\S]{0,1200}?href="\/sheet\/"/.test(htmlOf(p))) bad(p, 'shared purchase entry (sheet-cta with a /sheet/ link) missing');
+  }
+  const guidesWithCta = ctaPages.filter((p) => p.startsWith('guides/')).length;
+  const calcsWithCta = ctaPages.filter((p) => p.startsWith('calculators/')).length;
+  if (guidesWithCta !== guidesBuilt.length) bad('purchase entry', `guides with the entry ${guidesWithCta} of ${guidesBuilt.length}`);
+  if (calcsWithCta !== 11) bad('purchase entry', `calculators with the entry ${calcsWithCta} of 11`);
+  ok(`purchase entry on ${guidesWithCta} guide pages, ${calcsWithCta} calculator pages and /compare`);
+  const sheetHtml = htmlOf('sheet/index.html');
+  if (!/<a class="buy-btn" href="\/buy\/">/.test(sheetHtml)) bad('/sheet', 'buy button missing');
+  if (/target="_blank"/.test((sheetHtml.match(/<a class="buy-btn"[^>]*>/) || [])[1] || '')) bad('/sheet', 'buy button opens a new tab');
+  const buy = htmlOf('buy/index.html');
+  if (/target="_blank"/.test(buy)) bad('/buy', 'opens a new tab');
+  if (!/name="robots" content="noindex"/.test(buy)) bad('/buy', 'must stay noindex');
+  const checkoutUrl = (fs.readFileSync(path.join(ROOT, 'lib', 'seo.js'), 'utf8').match(/checkoutUrl:\s*'([^']+)'/) || [])[1];
+  if (checkoutUrl && !buy.includes(checkoutUrl)) bad('/buy', 'does not point at SITE.checkoutUrl');
+  if (!/secure checkout/i.test(pageText(buy))) bad('/buy', 'checkout copy missing');
+  ok('/sheet buy button and /buy open checkout in the same tab');
+}
+
+// 8. /sheet/print regional page against the independent regional calculator.
+{
+  const text = pageText(htmlOf('sheet/print/index.html'));
+  for (const key of REG_KEYS) {
+    const feeAt = (x) => { const l = regLines(key, x, 0); return r2(r2(l.fv) + r2(l.fixed) + r2(l.pay)); };
+    // Same price points the page prints (DECISION_PRICES in the print page).
+    const must = [
+      Number(REG[key].final_value_percent) ? `${REG[key].final_value_percent}% of the sale total (item + shipping)` : 'none',
+      `${symOf(key)}${r2(8 - r2(feeAt(8))).toFixed(2)}`,
+      `${symOf(key)}${r2(50 - r2(feeAt(50))).toFixed(2)}`,
+      `${symOf(key)}${r2(150 - r2(feeAt(150))).toFixed(2)}`,
+    ];
+    if (key === 'ebay_uk') must.push(`Regulatory operating fee ${REG[key].payment_percent}%`);
+    if (key.startsWith('depop')) must.push(`Payment processing ${REG[key].payment_percent}% + ${symOf(key)}${r2(rNum(key, 'payment_fixed')).toFixed(2)}`);
+    for (const s of must) if (!text.includes(s)) bad('/sheet/print', `regional ${key}: expected text missing: ${s}`);
+  }
+  ok(`/sheet/print regional page: ${REG_KEYS.length} blocks checked against the independent calculator`);
 }
 
 // -------------------------------------------------------------------- report

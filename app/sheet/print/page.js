@@ -1,4 +1,4 @@
-import { loadRates, loadEbayCategories, PLATFORM_LABELS, money } from '../../../lib/rates';
+import { loadRates, loadEbayCategories, PLATFORM_LABELS, money, loadRegional, REGIONAL_LABELS } from '../../../lib/rates';
 import { computeFees, sellerReceivesShipping } from '../../../lib/fees';
 import { SITE } from '../../../lib/seo';
 // /sheet/print — the print edition the paid PDF is generated from.
@@ -33,6 +33,25 @@ const MERCARI_LABELS = {
 // Show the platform's real page for archived sources (Etsy was collected from
 // a web.archive.org snapshot of etsy.com/legal/fees).
 const sourceDisplay = (url) => url.replace(/^https:\/\/web\.archive\.org\/web\/[\da-z_]+\//, '').replace(/^https?:\/\/(www\.)?/, '');
+
+// Regional fee structures live in config/rates-regional.yaml in the platform
+// schema, so computeFees() runs on them unchanged. Only blocks that passed the
+// human cross-check (verified: true) are printed. The scope line is prose from
+// the same verified regional guides; every number comes from the config block.
+const REGIONAL_SCOPE = {
+  ebay_uk: 'Sellers registered outside the UK. UK-based private sellers pay no final value fees.',
+  ebay_au: 'Sellers registered outside Australia, and Australian sellers once they are over the free-selling threshold. Australian sellers under it pay no transaction fees.',
+  ebay_ca: 'Standard sellers on eBay.ca without a Store subscription.',
+  depop_uk: 'UK-based sellers. There is no selling commission; the only line is Depop Payments processing.',
+  depop_au: 'Australia-based sellers. There is no selling commission; the only line is Depop Payments processing.',
+};
+const regionalOf = (key) => {
+  try {
+    return loadRegional(key);
+  } catch {
+    return null;
+  }
+};
 
 export default function SheetPrintPage() {
   const rates = loadRates().platforms || {};
@@ -82,6 +101,25 @@ export default function SheetPrintPage() {
   const cats = loadEbayCategories();
   const catRows = cats.meta && cats.meta.verified === true ? Object.values(cats.categories || {}) : [];
 
+  const regional = REGIONAL_LABELS.map(({ key, label }) => ({ key, label, r: regionalOf(key) })).filter(
+    (x) => x.r && x.r.verified === true
+  );
+  const sym = (r) => r.currency_symbol || '$';
+  const regionalDate = regional.map((x) => x.r.scraped_date).filter(Boolean).sort().pop();
+  const otherLine = (x) =>
+    x.key === 'ebay_uk'
+      ? `Regulatory operating fee ${x.r.payment_percent}%`
+      : x.key.startsWith('depop')
+        ? `Payment processing ${x.r.payment_percent}% + ${sym(x.r)}${Number(x.r.payment_fixed).toFixed(2)}`
+        : 'none';
+  // A regional block may carry no free-listing allowance at all (Depop: no listing fee).
+  const regionalListing = (r) =>
+    !Number(r.listing_fee)
+      ? 'none'
+      : r.listing_fee_free_per_month != null
+        ? `${sym(r)}${Number(r.listing_fee).toFixed(2)} after ${Number(r.listing_fee_free_per_month).toLocaleString('en-US')} free listings a month`
+        : `${sym(r)}${Number(r.listing_fee).toFixed(2)} per listing`;
+
   const listingCell = (r) => {
     if (!r.listing_fee) return 'free';
     return r.listing_fee_free_per_month
@@ -113,6 +151,8 @@ export default function SheetPrintPage() {
         @page { size: Letter; margin: 0.5in 0.55in; }
         @media print {
           header.site, footer.site { display: none !important; }
+          /* The site layout's bottom padding spilled onto a blank last page. */
+          main { padding: 0 !important; }
           .sp { max-width: none; }
           .sp .page { border-bottom: none; padding: 0; }
           .sp .pb { break-before: page; page-break-before: always; }
@@ -468,6 +508,84 @@ export default function SheetPrintPage() {
             passes through your payout and the platform&apos;s percentage applies to it.
           </p>
         </div>
+
+        {/* Regional page: UK / Australia / Canada blocks, then the category table and sources */}
+        {regional.length > 0 && (
+          <div className="page pb">
+            <h2>Selling from the UK, Australia or Canada</h2>
+            <p className="sub">
+              Five regional fee structures, each checked by hand against the marketplace&apos;s
+              official fee page{regionalDate ? ` (most recent check: ${regionalDate})` : ''}. Read
+              the second column first: each row applies only to the sellers named there.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Marketplace</th>
+                  <th>Applies to</th>
+                  <th>Selling fee</th>
+                  <th>Fixed fee per order</th>
+                  <th>Other percentage line</th>
+                  <th>Listing fee</th>
+                </tr>
+              </thead>
+              <tbody>
+                {regional.map((x) => (
+                  <tr key={x.key}>
+                    <td>{x.label}</td>
+                    <td>{REGIONAL_SCOPE[x.key]}</td>
+                    <td>
+                      {Number(x.r.final_value_percent)
+                        ? `${x.r.final_value_percent}% of the sale total (item + shipping)`
+                        : 'none'}
+                    </td>
+                    <td className="num">
+                      {Number(x.r.per_order_fixed) ? sym(x.r) + Number(x.r.per_order_fixed).toFixed(2) : 'none'}
+                    </td>
+                    <td>{otherLine(x)}</td>
+                    <td className="num">{regionalListing(x.r)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+
+            <h2>Same sale on the regional sites: what you keep</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Item price in the local currency</th>
+                  {regional.map((x) => (
+                    <th key={x.key}>
+                      {x.label} ({x.r.currency_code})
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {DECISION_PRICES.map((price) => (
+                  <tr key={price}>
+                    <td className="num">{price}</td>
+                    {regional.map((x) => (
+                      <td key={x.key} className="num">
+                        {sym(x.r) + computeFees(x.r, price, 0, { excludeListing: true }).net.toFixed(2)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="footnote">
+              Item price only, shipping not included, listing fees left out. Each column assumes
+              the fee structure above applies to you. Sales tax is left out everywhere, so the
+              real fee runs a little higher. The reduced rate on the portion of a sale above the
+              per-item cap is not modelled; resale prices sit inside the first tier.
+            </p>
+            <p className="footnote">
+              Etsy&apos;s UK fee lines are in the Etsy UK guide at {host}
+              /guides/etsy-uk-fees/.
+            </p>
+          </div>
+        )}
 
         {/* Category table (only once hand-verified), labels, sources */}
         <div className="page">

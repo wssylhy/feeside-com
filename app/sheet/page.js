@@ -12,7 +12,7 @@ const PATH = '/sheet/';
 export const metadata = {
   title: 'Marketplace Fee Comparison 2026 — 6 Resale Platforms, One Page',
   description:
-    'Resale marketplace fee comparison for 2026: seller fees across eBay, Poshmark, Mercari, Vinted, Depop and Etsy on one page, plus a printable 5-page PDF. Same sale, six marketplaces, net proceeds side by side.',
+    'Resale marketplace fee comparison for 2026: seller fees across eBay, Poshmark, Mercari, Vinted, Depop and Etsy on one page, plus a printable PDF and a fill-in profit workbook for $1. Same sale, six marketplaces, net proceeds side by side.',
   alternates: { canonical: PATH },
   openGraph: og({
     title: 'Marketplace Fee Comparison 2026 — 6 Resale Platforms',
@@ -91,22 +91,26 @@ export default function SheetPage() {
 
         <div className="buy">
           <div className="buy-copy">
-            <h2>Get the full fee reference as a PDF — $1</h2>
+            <h2>Get the fee sheet and the profit workbook for $1</h2>
             <p>
-              The free table below is the summary. The $1 PDF is the full {SITE.pdfPages}-page reference: every
-              fee line for all six marketplaces, a payout table at six price points, a
-              walkthrough of each platform with the math shown, the shipping rules that change the
-              answer, and the source link and check date behind every number. All six platforms
-              verified against their official fee pages{latest ? ` as of ${latest}` : ''}. When a
-              marketplace changes its fees, the PDF is re-verified and the updated copy is yours
-              free.
+              The free table below is the summary. The $1 download has two files. The PDF is a{' '}
+              {SITE.pdfPages}-page reference with every fee line for the six US marketplaces, the
+              UK, Australia and Canada fee pages, and eBay&apos;s category table. The workbook opens
+              in Excel or Google Sheets: type your price, shipping and cost, and it works out your
+              payout and profit on all six marketplaces at once. Every number was checked against
+              the marketplace&apos;s official fee page{latest ? ` as of ${latest}` : ''}. When a
+              marketplace changes its fees, both files are re-verified and the updated copy is
+              yours free.
             </p>
             <ul className="inside">
               <li>Every fee line for all six marketplaces, with what counts toward each fee</li>
+              <li>eBay UK, Australia and Canada, and Depop UK and Australia, on one page</li>
+              <li>eBay&apos;s final value fee by category, and Mercari&apos;s prepaid label prices</li>
               <li>Each platform explained, with worked examples you can check line by line</li>
               <li>Same-sale payouts at $8 / $15 / $30 / $50 / $100 / $150 and which platform keeps you the most</li>
-              <li>Whether each platform takes a cut of shipping, plus Mercari&apos;s prepaid label prices</li>
+              <li>Whether each platform takes a cut of shipping</li>
               <li>Every official source link and the date each rate was checked</li>
+              <li>A fill-in workbook for your own price, shipping and cost</li>
             </ul>
             <img
               className="preview no-print"
@@ -114,12 +118,13 @@ export default function SheetPage() {
               alt="Preview of the printable fee sheet"
             />
           </div>
-          <a className="buy-btn" href="/buy/" target="_blank" rel="noopener">
-            Buy the PDF fee reference — $1
+          <a className="buy-btn" href="/buy/">
+            Get the PDF and the workbook for $1
           </a>
           <p className="footnote">
             The interactive calculators on this site stay free and always current.
-            Payments are handled by Creem (merchant of record).
+            Payments are handled by Creem (merchant of record). The download link arrives by
+            email after payment.
           </p>
         </div>
 

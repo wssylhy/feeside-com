@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Comparator from '../../components/Comparator';
+import SheetCta from '../../components/SheetCta';
 import { loadRates, PLATFORM_LABELS } from '../../lib/rates';
 import { jsonLd, webAppJsonLd, breadcrumbJsonLd, og } from '../../lib/seo';
 
@@ -51,9 +52,10 @@ export default function ComparePage() {
           <li><Link href="/guides/cheapest-selling-app/">Which selling app has the lowest fees</Link></li>
           <li><Link href="/guides/where-to-sell-cheap-items/">Where to sell cheap items online</Link></li>
           <li><Link href="/guides/where-to-sell-clothes-online/">Where to sell clothes online</Link></li>
-          <li><Link href="/sheet/">The printable fee sheet (PDF)</Link></li>
+          <li><Link href="/sheet/">The printable fee sheet and the profit workbook ($1)</Link></li>
         </ul>
       </section>
+      <SheetCta />
     </>
   );
 }

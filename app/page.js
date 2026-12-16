@@ -77,11 +77,11 @@ export default function Home() {
         </div>
         <div className="card">
           <h3>
-            <Link href="/sheet/">Printable fee sheet — $1</Link>
+            <Link href="/sheet/">Fee sheet and profit workbook for $1</Link>
           </h3>
           <p className="card-summary">
-            Every fee line for all six marketplaces, payout tables at six price points and a
-            platform-by-platform walkthrough. Free updates when fees change.
+            Every fee line for all six marketplaces, the UK, Australia and Canada pages, and a
+            fill-in workbook for your own price and cost. Free updates when fees change.
           </p>
           <span className="badge ok">6 marketplaces, {SITE.pdfPages} pages</span>
         </div>
