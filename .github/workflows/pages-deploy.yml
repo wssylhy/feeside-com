@@ -93,6 +93,8 @@ jobs:
           path: out
 
       - name: Wait until the uploaded artifact is listed
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: node artifacts.mjs wait
 
       - id: deployment

@@ -141,6 +141,9 @@ export default function SheetPrintPage() {
         .sp th, .sp td { border: 1px solid #bbb; padding: 0.32rem 0.45rem; text-align: left; vertical-align: top; font-size: 0.8rem; }
         .sp th { background: #f3f4f6; }
         .sp .num { text-align: right; white-space: nowrap; }
+        /* A per-order fee with a second tier prints on two short lines, so the
+           column keeps its width. */
+        .sp .num.tiers { white-space: pre-line; }
         .sp .footnote { font-size: 0.72rem; color: #555; margin: 0.25rem 0 0; }
         .sp .plat { margin: 0.6rem 0; padding: 0.6rem 0.75rem; border: 1px solid #ccc; border-radius: 6px; break-inside: avoid; page-break-inside: avoid; }
         .sp .lines { margin: 0.3rem 0 0.15rem; padding-left: 1.1rem; font-size: 0.85rem; }
@@ -539,8 +542,12 @@ export default function SheetPrintPage() {
                         ? `${x.r.final_value_percent}% of the sale total (item + shipping)`
                         : 'none'}
                     </td>
-                    <td className="num">
-                      {Number(x.r.per_order_fixed) ? sym(x.r) + Number(x.r.per_order_fixed).toFixed(2) : 'none'}
+                    <td className={x.r.per_order_fixed_under_10 != null && Number(x.r.per_order_fixed_under_10) !== Number(x.r.per_order_fixed) ? 'num tiers' : 'num'}>
+                      {!Number(x.r.per_order_fixed)
+                        ? 'none'
+                        : x.r.per_order_fixed_under_10 != null && x.r.per_order_fixed_under_10 !== x.r.per_order_fixed
+                          ? `${sym(x.r)}${Number(x.r.per_order_fixed).toFixed(2)}\n${sym(x.r)}${Number(x.r.per_order_fixed_under_10).toFixed(2)} up to ${sym(x.r)}10`
+                          : sym(x.r) + Number(x.r.per_order_fixed).toFixed(2)}
                     </td>
                     <td>{otherLine(x)}</td>
                     <td className="num">{regionalListing(x.r)}</td>

@@ -549,6 +549,13 @@ ok(`links: ${pages.length} pages, all internal links resolve, all pages reachabl
     ];
     if (key === 'ebay_uk') must.push(`Regulatory operating fee ${REG[key].payment_percent}%`);
     if (key.startsWith('depop')) must.push(`Payment processing ${REG[key].payment_percent}% + ${symOf(key)}${r2(rNum(key, 'payment_fixed')).toFixed(2)}`);
+    // A second per-order tier must be printed too, or the table contradicts
+    // the "what you keep" grid below it (caught live on eBay Canada, 12-16).
+    const fixed = REG[key].per_order_fixed;
+    const under = REG[key].per_order_fixed_under_10;
+    if (Number(fixed) && under != null && Number(under) !== Number(fixed)) {
+      must.push(`${symOf(key)}${Number(fixed).toFixed(2)} ${symOf(key)}${Number(under).toFixed(2)} up to ${symOf(key)}10`);
+    }
     for (const s of must) if (!text.includes(s)) bad('/sheet/print', `regional ${key}: expected text missing: ${s}`);
   }
   ok(`/sheet/print regional page: ${REG_KEYS.length} blocks checked against the independent calculator`);
