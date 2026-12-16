@@ -23,7 +23,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
-  actions: write # list and delete the deploy artifact of this run
+  actions: write # delete the deploy artifact left by an earlier attempt
 
 concurrency:
   group: pages
@@ -34,7 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_api.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -49,40 +49,80 @@ jobs:
 
       - uses: actions/configure-pages@v5
 
-      # deploy-pages needs exactly one "github-pages" artifact in this run, and
-      # it must already be visible to the artifact API. Neither is guaranteed:
-      # a re-run keeps the artifact of the failed attempt, and a fresh upload
-      # can stay unlisted for a while (three deploys failed this way on
-      # 2026-12-16). So: drop stale ones before the upload, then wait for the
-      # new one before deploying.
+      # Two things went wrong between the upload and deploy-pages on
+      # 2026-12-16 (five failed deploys in one evening):
+      # 1. A re-run keeps the artifact of the failed attempt, and deploy-pages
+      #    refuses to pick between two artifacts with the same name.
+      # 2. deploy-pages looks the artifact up with ?name=<name>, and that
+      #    lookup missed a freshly uploaded artifact four times while the
+      #    unfiltered list for the same run showed it.
+      # So: drop stale artifacts before the upload, try the official action,
+      # and when it cannot see the artifact, make the same API calls ourselves
+      # (list, create deployment, poll) from the unfiltered list.
       - name: Remove deploy artifacts left by earlier attempts of this run
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cat > artifacts.mjs <<'EOF'
+          import { appendFileSync } from 'node:fs';
           const [mode] = process.argv.slice(2);
           const repo = process.env.GITHUB_REPOSITORY;
           const run = process.env.GITHUB_RUN_ID;
+          const api = process.env.GITHUB_API_URL || 'https://api.github.com';
           const H = { Authorization: 'Bearer ' + process.env.GH_TOKEN, Accept: 'application/vnd.github+json' };
+          const pause = (ms) => new Promise((r) => setTimeout(r, ms));
           const live = async () => {
-            const r = await fetch(`https://api.github.com/repos/${repo}/actions/runs/${run}/artifacts?per_page=100`, { headers: H });
+            const r = await fetch(`${api}/repos/${repo}/actions/runs/${run}/artifacts?per_page=100`, { headers: H });
             if (!r.ok) { console.log('artifact list query: HTTP ' + r.status); return null; }
-            const j = await r.json();
-            return (j.artifacts || []).filter((a) => a.name === 'github-pages' && !a.expired);
+            return ((await r.json()).artifacts || []).filter((a) => a.name === 'github-pages' && !a.expired);
+          };
+          const oneArtifact = async () => {
+            for (let i = 1; i <= 60; i++) {
+              const list = await live();
+              console.log(`lookup ${i}: github-pages artifacts listed = ${list ? list.length : 'unknown'}`);
+              if (list && list.length === 1) return list[0];
+              await pause(5000);
+            }
+            return null;
           };
           if (mode === 'purge') {
             for (const a of (await live()) || []) {
-              const d = await fetch(`https://api.github.com/repos/${repo}/actions/artifacts/${a.id}`, { method: 'DELETE', headers: H });
+              const d = await fetch(`${api}/repos/${repo}/actions/artifacts/${a.id}`, { method: 'DELETE', headers: H });
               console.log(`deleted artifact ${a.id} from an earlier attempt: HTTP ${d.status}`);
             }
           } else {
-            for (let i = 1; i <= 60; i++) {
-              const list = await live();
-              console.log(`check ${i}: github-pages artifacts listed = ${list ? list.length : 'unknown'}`);
-              if (list && list.length === 1) process.exit(0);
-              await new Promise((r) => setTimeout(r, 5000));
+            // Same three calls as actions/deploy-pages@v4 (src/internal/api-client.js).
+            const artifact = await oneArtifact();
+            if (!artifact) { console.log('no single github-pages artifact is listed for this run'); process.exit(1); }
+            const oidcRes = await fetch(process.env.ACTIONS_ID_TOKEN_REQUEST_URL, {
+              headers: { Authorization: 'bearer ' + process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN, Accept: 'application/json' },
+            }).catch(() => null);
+            const oidcToken = oidcRes && oidcRes.ok ? (await oidcRes.json()).value : '';
+            console.log(oidcToken ? 'OIDC token issued' : 'no OIDC token; creating the deployment without one');
+            const payload = { artifact_id: artifact.id, pages_build_version: process.env.GITHUB_SHA };
+            if (oidcToken) payload.oidc_token = oidcToken;
+            const res = await fetch(`${api}/repos/${repo}/pages/deployments`, {
+              method: 'POST',
+              headers: { ...H, 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+            const deployment = await res.json().catch(() => ({}));
+            const id = deployment.id || String(deployment.status_url || '').split('/').pop();
+            console.log(`create deployment from artifact ${artifact.id}: HTTP ${res.status} id=${id}`);
+            if (!res.ok) { console.log(JSON.stringify(deployment).slice(0, 600)); process.exit(1); }
+            const finalError = ['deployment_failed', 'deployment_perms_error', 'deployment_content_failed', 'deployment_cancelled', 'deployment_lost'];
+            for (let i = 1; i <= 120; i++) {
+              await pause(5000);
+              const s = await fetch(`${api}/repos/${repo}/pages/deployments/${id}`, { headers: H });
+              const d = await s.json().catch(() => ({}));
+              console.log(`status ${i}: ${d.status || 'HTTP ' + s.status}`);
+              if (d.status === 'succeed') {
+                appendFileSync(process.env.GITHUB_OUTPUT, 'page_url=' + (d.page_url || '') + '\n');
+                process.exit(0);
+              }
+              if (finalError.includes(d.status)) process.exit(1);
             }
-            console.log('the uploaded artifact is still not listed on its own after 5 minutes');
+            console.log('deployment still not finished after 10 minutes');
             process.exit(1);
           }
           EOF
@@ -92,10 +132,13 @@ jobs:
         with:
           path: out
 
-      - name: Wait until the uploaded artifact is listed
+      - id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Deploy through the Pages API when the action could not see the artifact
+        id: deployment_api
+        if: steps.deployment.outcome == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node artifacts.mjs wait
-
-      - id: deployment
-        uses: actions/deploy-pages@v4
+        run: node artifacts.mjs deploy
