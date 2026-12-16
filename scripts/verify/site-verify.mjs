@@ -528,6 +528,10 @@ ok(`links: ${pages.length} pages, all internal links resolve, all pages reachabl
   const checkoutUrl = (fs.readFileSync(path.join(ROOT, 'lib', 'seo.js'), 'utf8').match(/checkoutUrl:\s*'([^']+)'/) || [])[1];
   if (checkoutUrl && !buy.includes(checkoutUrl)) bad('/buy', 'does not point at SITE.checkoutUrl');
   if (!/secure checkout/i.test(pageText(buy))) bad('/buy', 'checkout copy missing');
+  // Payment methods as seen on the US checkout screen (probe run 49818799714,
+  // 2026-12-16). Re-probe with .github/workflows/checkout-probe.yml before
+  // changing this line.
+  if (!/Checkout takes card, Apple Pay and Google Pay\./.test(pageText(buy))) bad('/buy', 'payment-method line missing or changed');
   ok('/sheet buy button and /buy open checkout in the same tab');
 }
 

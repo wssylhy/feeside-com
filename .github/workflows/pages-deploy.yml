@@ -23,6 +23,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: write # list and delete the deploy artifact of this run
 
 concurrency:
   group: pages
@@ -48,9 +49,51 @@ jobs:
 
       - uses: actions/configure-pages@v5
 
+      # deploy-pages needs exactly one "github-pages" artifact in this run, and
+      # it must already be visible to the artifact API. Neither is guaranteed:
+      # a re-run keeps the artifact of the failed attempt, and a fresh upload
+      # can stay unlisted for a while (three deploys failed this way on
+      # 2026-12-16). So: drop stale ones before the upload, then wait for the
+      # new one before deploying.
+      - name: Remove deploy artifacts left by earlier attempts of this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > artifacts.mjs <<'EOF'
+          const [mode] = process.argv.slice(2);
+          const repo = process.env.GITHUB_REPOSITORY;
+          const run = process.env.GITHUB_RUN_ID;
+          const H = { Authorization: 'Bearer ' + process.env.GH_TOKEN, Accept: 'application/vnd.github+json' };
+          const live = async () => {
+            const r = await fetch(`https://api.github.com/repos/${repo}/actions/runs/${run}/artifacts?per_page=100`, { headers: H });
+            if (!r.ok) { console.log('artifact list query: HTTP ' + r.status); return null; }
+            const j = await r.json();
+            return (j.artifacts || []).filter((a) => a.name === 'github-pages' && !a.expired);
+          };
+          if (mode === 'purge') {
+            for (const a of (await live()) || []) {
+              const d = await fetch(`https://api.github.com/repos/${repo}/actions/artifacts/${a.id}`, { method: 'DELETE', headers: H });
+              console.log(`deleted artifact ${a.id} from an earlier attempt: HTTP ${d.status}`);
+            }
+          } else {
+            for (let i = 1; i <= 60; i++) {
+              const list = await live();
+              console.log(`check ${i}: github-pages artifacts listed = ${list ? list.length : 'unknown'}`);
+              if (list && list.length === 1) process.exit(0);
+              await new Promise((r) => setTimeout(r, 5000));
+            }
+            console.log('the uploaded artifact is still not listed on its own after 5 minutes');
+            process.exit(1);
+          }
+          EOF
+          node artifacts.mjs purge
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
+
+      - name: Wait until the uploaded artifact is listed
+        run: node artifacts.mjs wait
 
       - id: deployment
         uses: actions/deploy-pages@v4
