@@ -1,9 +1,11 @@
 name: checkout-probe
 
-# What a US buyer sees on the live Creem checkout for the $1 Fee Sheet
-# (2026-12-15). Read-only: loads the public payment link in headless Chromium
-# on a US runner and prints the visible payment options to the job log. Nothing
-# is submitted, so no order or charge is created.
+# What a US buyer sees on the live Creem checkout for the $1 Fee Sheet.
+# Run 1 (2026-12-15) only reached the contact form: payment methods appear
+# after "Continue to payment". This version fills the contact form with dummy
+# details on a reserved domain (example.com) and submits it to reach the
+# payment-method screen. No card data is entered and nothing is paid, so no
+# order or charge is created (one unfinished checkout is left behind).
 
 on:
   workflow_dispatch: {}
@@ -26,71 +28,77 @@ jobs:
           npm i playwright >/dev/null 2>&1
           npx playwright install --with-deps chromium >/dev/null 2>&1
 
-      - name: Raw HTML (no JavaScript)
-        env:
-          URL: https://www.creem.io/payment/prod_23DRK0OS2hZxIkQhlQHg0j
-        run: |
-          curl -sL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36" "$URL" -o raw.html
-          echo "bytes: $(wc -c < raw.html)"
-          for k in "apple_pay" "applepay" "apple pay" "google_pay" "googlepay" "google pay" "paypal" "alipay" "wechat" "cash app" "cashapp" "klarna" "stripe" "card"; do
-            echo "$k: $(grep -oi "$k" raw.html | wc -l)"
-          done
-
-      - name: Probe checkout (US runner)
+      - name: Probe checkout to the payment screen (US runner)
         env:
           URL: https://www.creem.io/payment/prod_23DRK0OS2hZxIkQhlQHg0j
         run: |
           cat > probe.mjs <<'EOF'
-          import { chromium, devices } from 'playwright';
+          import { chromium } from 'playwright';
           const URL = process.env.URL;
           const browser = await chromium.launch();
           const log = (...a) => console.log(...a);
-          const targets = [
-            ['desktop', { viewport: { width: 1280, height: 900 }, locale: 'en-US', timezoneId: 'America/New_York' }],
-            ['mobile', { ...devices['iPhone 13'], locale: 'en-US', timezoneId: 'America/New_York' }],
-          ];
-          for (const [name, opts] of targets) {
-            const ctx = await browser.newContext(opts);
-            const page = await ctx.newPage();
-            const hits = [];
-            page.on('response', (r) => {
-              const u = r.url();
-              if (/\.(png|jpg|jpeg|svg|woff2?|css|ico|gif|webp)(\?|$)/.test(u)) return;
-              if (/api|checkout|pay|wallet|stripe/i.test(u)) hits.push(r.status() + ' ' + u.slice(0, 150));
-            });
-            await page.goto(URL, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch((e) => log('goto:', String(e).slice(0, 200)));
-            await page.waitForTimeout(10000);
-            log('=== ' + name + ' ===');
-            log('final url:', page.url());
-            log('title:', await page.title());
+          const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'en-US', timezoneId: 'America/New_York' });
+          const page = await ctx.newPage();
+          const hits = [];
+          page.on('request', (r) => {
+            const u = r.url();
+            if (/\.(png|jpg|jpeg|svg|woff2?|css|ico|gif|webp)(\?|$)/.test(u)) return;
+            if (/_next\/static/.test(u)) return;
+            if (/api|checkout|pay|wallet|stripe|paypal|apple|google|klarna|cash|venmo|afterpay|alipay|wechat/i.test(u)) hits.push(r.method() + ' ' + u.slice(0, 160));
+          });
+          await page.goto(URL, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch((e) => log('goto:', String(e).slice(0, 200)));
+          await page.waitForTimeout(8000);
+          log('final url:', page.url());
+          const snapshot = async (tag) => {
             const info = await page.evaluate(() => {
               const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length);
               return {
                 text: document.body.innerText,
                 buttons: [...document.querySelectorAll('button, [role=button], a, [role=tab]')].filter(vis).map((e) => (e.innerText || e.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim()).filter(Boolean).slice(0, 60),
                 inputs: [...document.querySelectorAll('input, select')].map((e) => [e.tagName, e.type, e.name, e.placeholder, e.autocomplete].join('|')),
-                iframes: [...document.querySelectorAll('iframe')].map((f) => (f.title || '') + ' :: ' + (f.src || '').slice(0, 140)),
+                iframes: [...document.querySelectorAll('iframe')].map((f) => (f.title || '') + ' :: ' + (f.name || '') + ' :: ' + (f.src || '').slice(0, 160)),
+                imgs: [...document.querySelectorAll('img')].filter(vis).map((i) => (i.alt || '') + ' :: ' + (i.src || '').slice(0, 120)),
                 html: document.documentElement.outerHTML,
               };
             });
-            log('--- visible text ---');
+            log('--- ' + tag + ': visible text ---');
             log(info.text.slice(0, 5000));
-            log('--- buttons and links ---');
+            log('--- ' + tag + ': buttons and links ---');
             log(info.buttons.join(' / ').slice(0, 2500));
-            log('--- inputs ---');
-            log(info.inputs.join(' ; ').slice(0, 1500));
-            log('--- iframes ---');
+            log('--- ' + tag + ': inputs ---');
+            log(info.inputs.join(' ; ').slice(0, 2000));
+            log('--- ' + tag + ': iframes ---');
             log(info.iframes.join('\n'));
-            log('--- payment keywords in DOM ---');
-            for (const k of ['apple pay', 'apple_pay', 'applepay', 'google pay', 'google_pay', 'googlepay', 'paypal', 'alipay', 'wechat', 'cash app', 'cashapp', 'klarna', 'afterpay', 'venmo', 'stripe', 'card number', 'credit card', 'debit card']) {
+            log('--- ' + tag + ': visible images ---');
+            log(info.imgs.join('\n').slice(0, 2500));
+            log('--- ' + tag + ': payment keywords in DOM ---');
+            for (const k of ['apple pay', 'apple_pay', 'applepay', 'google pay', 'google_pay', 'googlepay', 'paypal', 'alipay', 'wechat', 'cash app', 'cashapp', 'klarna', 'afterpay', 'venmo', 'stripe', 'card number', 'credit card', 'debit card', 'shop pay', 'amazon pay', 'sepa']) {
               const n = (info.html.toLowerCase().match(new RegExp(k.replace(/ /g, '[ _]?'), 'g')) || []).length;
               if (n) log('  ' + k + ': ' + n);
             }
-            log('--- api and payment requests ---');
-            log([...new Set(hits)].slice(0, 70).join('\n'));
-            await page.screenshot({ path: 'checkout-' + name + '.png', fullPage: true });
-            await ctx.close();
-          }
+            await page.screenshot({ path: 'checkout-' + tag + '.png', fullPage: true });
+          };
+          await snapshot('step1');
+          // Dummy contact details on a reserved domain. Only the contact form is
+          // submitted, to reach the payment screen. No card data, no payment.
+          const step = async (label, fn) => { try { await fn(); } catch (e) { log('fill failed [' + label + ']: ' + String(e).slice(0, 200)); } };
+          await step('email', () => page.locator('input[type=email]').first().fill('probe@example.com'));
+          await step('name', () => page.locator('input[placeholder="John Doe"]').first().fill('Probe Buyer'));
+          await step('address', () => page.locator('input[name=addressLine1]').first().fill('1 Main St'));
+          await step('city', () => page.locator('input[name=city]').first().fill('New York'));
+          await step('postal', () => page.locator('input[name=postalCode]').first().fill('10001'));
+          await step('state', async () => {
+            const sel = page.locator('select').first();
+            await sel.selectOption({ label: 'New York' }).catch(() => sel.selectOption('NY'));
+          });
+          const cont = page.getByRole('button', { name: /continue to payment/i });
+          log('continue button count: ' + (await cont.count()));
+          await cont.first().click({ timeout: 20000 }).catch((e) => log('click: ' + String(e).slice(0, 300)));
+          await page.waitForTimeout(15000);
+          log('after continue url: ' + page.url());
+          await snapshot('step2');
+          log('--- api and payment requests ---');
+          log([...new Set(hits)].slice(0, 90).join('\n'));
           await browser.close();
           EOF
           node probe.mjs
